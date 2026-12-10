@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Photo site home</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F4F2}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+
+<div style="background: #F4F4F2; color: #111111; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="padding: 22px 32px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="06-photos-home.html" style="display: flex; align-items: center; gap: 10px"><img src="../assets/brand/logo-300.jpg" alt="BeeInBoots logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 50%"><span style="font-weight: 500">Maiia Gareeva</span><span style="color: #777777">photographs</span></a>
+<nav style="display: flex; gap: 24px"><a href="#series">Series</a><a href="08-photos-found-phone.html">Did I photograph you?</a><a href="09-about.html">About</a></nav>
+</header>
+
+<section style="padding: 0 32px">
+<div style="position: relative; width: 100%; aspect-ratio: 2/1; min-height: 280px; overflow: hidden; background: #3B3B3B"><img src="../assets/photos/pictured-rocks-hero.webp" alt="Pictured Rocks National Lakeshore, 2025" width="5872" height="3915" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%"><div style="position: absolute; left: 3%; top: 14%; max-width: 65%; font-size: clamp(36px, 6.5vw, 112px); line-height: 0.95; font-family: Geist, Helvetica, Arial, sans-serif; color: #111111; font-weight: 600; letter-spacing: -0.045em; opacity: 0.5">Pictured Rocks National Lakeshore 2025</div><button type="button" aria-label="Enlarge photo" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: zoom-in"></button></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 0; font-size: 14px; color: #555555"><span>[Title] · [City], [year]</span><span>1 / [N]</span></div>
+</section>
+
+<section style="padding: 56px 32px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<h1 style="margin: 0; flex: 2 1 520px; font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.04em">Strangers, streets<br>and the light between them.</h1>
+<p style="margin: 0; flex: 1 1 280px; color: #444444; max-width: 360px">I photograph people I meet on the street, mostly in [cities]. If you are in one of these pictures, it is yours too.</p>
+</section>
+
+<section id="series" style="padding: 56px 32px 0">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<a href="07-photos-series.html"><div style="aspect-ratio: 4/5; background: #8C8C8C"><img src="../assets/photos/rainy-moscow.webp" width="2820" height="3760" style="max-width: 100%; height: 553px; display: block; object-fit: cover; width: 2820px; aspect-ratio: 2820 / 3760; object-position: 50% 0.0065%"></div><div style="margin-top: 10px; font-weight: 500">PouringRain</div><div style="color: #777777; font-size: 13.5px">[Moscow] · [20] photos</div></a>
+<a href="#s2"><div style="aspect-ratio: 4/5; background: #5E5E5E"><img src="../assets/photos/superior-hiking-trail.webp" width="4000" height="4967" style="max-width: 100%; height: auto; display: block; object-fit: cover; width: 4000px; aspect-ratio: 4000 / 4967"></div><div style="margin-top: 10px; font-weight: 500">Superior Hiking Trail</div><div style="color: #777777; font-size: 13.5px">[Duluth] · [20] photos</div></a>
+<a href="#s3"><div style="aspect-ratio: 4/5; background: #A9A9A9"><img src="../assets/photos/jake-cooks-park.webp" width="3712" height="5568" style="max-width: 100%; height: 557px; display: block; object-fit: cover; width: 3712px; aspect-ratio: 3712 / 5568; object-position: 50% 86.191%"></div><div style="margin-top: 10px; font-weight: 500">Jake Cook's Park</div><div style="color: #777777; font-size: 13.5px">[Minneapolis] · [10] photos</div></a>
+</div>
+</section>
+
+<section id="found" style="margin: 72px 32px 0; background: #111111; color: #FFFFFF; padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 2 1 420px">
+<h2 style="margin: 0; font-size: 36px; font-weight: 400; letter-spacing: -0.03em">Did I photograph you?</h2>
+<p style="margin: 10px 0 0; color: #CFCFCF; max-width: 520px">Find your photo by date and place, download it for free, or ask me to take it down. No account needed.</p>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #CFCFCF">Date<input type="text" placeholder="12 Oct 2026" style="background: #FFFFFF; border: 0; padding: 10px 12px; font: inherit; color: #111111; width: 150px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #CFCFCF">Place<input type="text" placeholder="Stone Arch Bridge" style="background: #FFFFFF; border: 0; padding: 10px 12px; font: inherit; color: #111111; width: 170px"></label>
+<button type="button" style="align-self: flex-end; background: #FFFFFF; color: #111111; border: 0; padding: 11px 18px; font: inherit; font-weight: 500; cursor: pointer">Find</button>
+</div>
+</section>
+
+<footer id="about" style="padding: 40px 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: #555555; font-size: 14px">
+<span>© 2026 Maiia Gareeva · all photographs are mine</span>
+<span>By day I do research: <a href="01-home.html" style="color: #111111; text-decoration: underline">maiia's research site ↗</a></span>
+</footer>
+
+
+</div>
+
+
+</body>
+</html>

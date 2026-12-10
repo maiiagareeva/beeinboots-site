@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project page: robot-assisted thrombectomy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:var(--link,inherit);text-decoration:underline;text-decoration-color:var(--linkLine,currentColor);text-underline-offset:2px}a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+</style>
+</helmet>
+<div style="--link: {{link}}; --linkLine: {{linkLine}}; background: {{bg}}; color: {{fg}}; min-height: 100vh; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6">
+
+<header style="--link: {{hdrFg}}; --linkLine: transparent; background: {{hdrBg}}; color: {{hdrFg}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="Rough.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: {{hdrFg}}"><img src="/_blob/a6853bd6cf31b6c4e55ed4a171f2b562" alt="BeeInBoots logo" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%"><span style="font-weight: 600">beeinboots</span><span style="color: {{hdrMuted}}">/ Maiia Gareeva</span></a>
+<nav style="display: flex; gap: 20px; align-items: center; color: {{hdrFg}}"><a href="Research.dc.html">Research</a><a href="CV.dc.html">CV</a><a href="Photos.dc.html">Photographs</a><a href="PhotoAbout.dc.html">About</a><a href="Rough.dc.html#contact">Contact</a><button type="button" onClick="{{toggle}}" aria-label="Switch between light and dark mode" style="display: inline-flex; align-items: center; gap: 6px; background: transparent; color: {{hdrFg}}; border: 1px solid {{hdrMuted}}; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>{{modeLabel}}</button></nav>
+</div>
+</header>
+
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px 0; font-size: 12.5px; color: {{muted}}"><a href="Rough.dc.html">home</a> &gt; <a href="Research.dc.html">research</a> &gt; thrombectomy</div>
+
+<main style="max-width: 1180px; margin: 0 auto; padding: 18px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+<article style="flex: 999 1 620px; min-width: 0">
+<h1 style="margin: 0; font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Robot-assisted mechanical thrombectomy: vessel data for catheter navigation</h1>
+<p style="margin: 12px 0 0; color: {{muted}}">Undergraduate researcher · Kowalewski Lab, Minnesota Robotics Institute · Oct 2026 — present</p>
+
+<div style="margin-top: 26px; border-left: 3px solid {{strong}}; padding: 2px 0 2px 20px; font-size: 16px">
+<b>TL;DR.</b> In a thrombectomy, a surgeon steers a catheter through the brain's arteries to pull out a stroke-causing clot. Our lab is building a robot to help, and trains it in a simulator. I wrote the Python pipelines that grew that simulator from 1 to 25 patient anatomies.
+</div>
+
+<figure style="margin: 32px 0 0">
+<button type="button" onClick="{{zoom1}}" aria-label="Enlarge image" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in"><img src="/_blob/c7a597db7e30206e2315ecddbf2f8c84" alt="Three axial CT angiography slices with labeled vessel cross-sections circled in green" style="display: block; width: 100%; height: auto; background: #000000"></button>
+<figcaption style="margin-top: 8px; font-size: 13px; color: {{muted}}">Three axial slices (S 1461–1475) of a TopBrain 2025 CT angiogram, with labeled vessel cross-sections.</figcaption>
+</figure>
+
+<h2 style="margin: 44px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">01</span>Problem</h2>
+<p style="margin: 0; font-size: 16px">Every patient's arteries are shaped differently, so a navigation policy has to be trained and tested on many anatomies. The simulator started with one.</p>
+
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">02</span>What I built</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px">
+<li>Python pipelines that turn CT angiograms (TopBrain 2025) into vessel trees with artery centerlines, radii, and catheter routes from the internal carotid to the middle cerebral artery.</li>
+<li>The same pipeline extended to TopCoW 2024, for more variety in patient anatomy.</li>
+<li>A general JSON ground-truth format that exports simulator state for reinforcement-learning training of autonomous catheter navigation.</li>
+</ul>
+
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">03</span>Results</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}; padding: 18px 0">
+<div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">1 → 25</div><div style="color: {{muted}}; font-size: 13.5px">patient anatomies in the simulator</div></div>
+<div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">2</div><div style="color: {{muted}}; font-size: 13.5px">public datasets: TopBrain 2025, TopCoW 2024</div></div>
+<div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">DMD 2027</div><div style="color: {{muted}}; font-size: 13.5px">co-authored paper, submitted</div></div>
+</div>
+
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">04</span>What's next</h2>
+<p style="margin: 0; font-size: 16px">Going beyond segmentation: reading CT to describe vessels and blood flow.</p>
+
+<p style="margin: 44px 0 0; display: flex; gap: 24px; flex-wrap: wrap"><a href="Research.dc.html">← all research</a><a href="GopherEye.dc.html">next: GopherEye →</a></p>
+</article>
+
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 14px">
+<div><div style="font-weight: 600; margin-bottom: 6px">On this page</div><div style="display: flex; flex-direction: column; gap: 2px; color: {{muted}}"><span>01 Problem</span><span>02 What I built</span><span>03 Results</span><span>04 What's next</span></div></div>
+<div style="border-top: 1px solid {{rule}}; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Links</div><div style="display: flex; flex-direction: column; gap: 2px"><a href="#p">Foley et al., "Predicting Robotic Catheter Navigation Success In Silico for Automated Mechanical Thrombectomy" (submitted, DMD 2027)</a><a href="#p">lab page</a><a href="#p">code [if public]</a></div></div>
+<div style="border-top: 1px solid {{rule}}; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Role</div><div>Undergraduate researcher: data pipelines, ground truth</div></div>
+<div style="border-top: 1px solid {{rule}}; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Tools</div><div>Python, [libraries], [imaging tools]</div></div>
+</aside>
+</main>
+
+<footer id="contact" style="border-top: 1px solid {{rule}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12.5px">
+<span>© 2026 M. Gareeva · Minneapolis, MN</span>
+<span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="https://github.com/maiiagareeva">github</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a></span>
+</div>
+</footer>
+
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box"><button type="button" onClick="{{lbClose}}" aria-label="Close the enlarged image" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: zoom-out"></button><figure style="position: relative; margin: 0; text-align: center"><img src="{{lbSrc}}" alt="{{lbAlt}}" style="display: block; max-width: 92vw; max-height: 84vh; width: auto; height: auto; object-fit: contain; margin: 0 auto"><figcaption style="margin-top: 10px; font-size: 13px; color: #D0D0D0">{{lbCap}}<br><span style="color: rgb(154, 154, 154)">Click anywhere to close.</span></figcaption></figure></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"lightTheme":{"editor":"enum","options":["white","paper","light gray"],"default":"white","section":"Theme"},"darkTheme":{"editor":"enum","options":["dark","night"],"default":"dark","section":"Theme"},"blueLinks":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+renderVals() {
+const T = {
+  'white':      { bg: '#FFFFFF', fg: '#111111', muted: '#444444', faint: '#777777', rule: '#E2E2E2', strong: '#111111', hdrBg: '#111111', hdrFg: '#FFFFFF', hdrMuted: '#9A9A9A', blue: '#1A4FBF' },
+  'paper':      { bg: '#FAF8F3', fg: '#1A1917', muted: '#46433E', faint: '#7A766E', rule: '#E4DFD4', strong: '#1A1917', hdrBg: '#1A1917', hdrFg: '#FAF8F3', hdrMuted: '#A39E94', blue: '#1A4FBF' },
+  'light gray': { bg: '#F3F3F1', fg: '#111111', muted: '#444444', faint: '#737373', rule: '#DADAD7', strong: '#111111', hdrBg: '#FFFFFF', hdrFg: '#111111', hdrMuted: '#737373', blue: '#1A4FBF' },
+  'dark':       { bg: '#121212', fg: '#ECECEA', muted: '#B8B8B4', faint: '#8C8C88', rule: '#2C2C2C', strong: '#ECECEA', hdrBg: '#000000', hdrFg: '#ECECEA', hdrMuted: '#6E6E6A', blue: '#8AB4F8' },
+  'night':      { bg: '#0E1319', fg: '#E6EBF1', muted: '#AEB8C4', faint: '#7F8A97', rule: '#232C38', strong: '#E6EBF1', hdrBg: '#080B0F', hdrFg: '#E6EBF1', hdrMuted: '#5F6B78', blue: '#8AB4F8' }
+};
+const mode = this.state && this.state.mode ? this.state.mode : (this.props.startMode || 'light');
+const name = mode === 'dark' ? (this.props.darkTheme || 'dark') : (this.props.lightTheme || 'white');
+const t = T[name] || T['white'];
+const blue = this.props.blueLinks !== false;
+const lb = this.state && this.state.lb;
+const z = (src, alt, cap) => () => this.setState({ lb: { src: src, alt: alt, cap: cap } });
+return Object.assign({}, t, {
+  lbOpen: !!lb, lbSrc: lb ? lb.src : '', lbAlt: lb ? lb.alt : '', lbCap: lb ? lb.cap : '',
+  lbClose: () => this.setState({ lb: null }),
+  zoom1: z('/_blob/c7a597db7e30206e2315ecddbf2f8c84', 'Three axial CT angiography slices with labeled vessel cross-sections', 'Three axial slices (S 1461–1475) of a TopBrain 2025 CT angiogram, with labeled vessel cross-sections.'),
+  link: blue ? t.blue : 'inherit',
+  linkLine: blue ? 'transparent' : 'currentColor',
+  modeLabel: mode === 'dark' ? 'Light' : 'Dark',
+  toggle: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' })
+});
+}
+}
+</script>
+</body>
+</html>

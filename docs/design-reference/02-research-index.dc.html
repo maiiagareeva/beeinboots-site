@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research index</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:var(--link,inherit);text-decoration:underline;text-decoration-color:var(--linkLine,currentColor);text-underline-offset:2px}a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+</style>
+</helmet>
+<div style="--link: {{link}}; --linkLine: {{linkLine}}; background: {{bg}}; color: {{fg}}; min-height: 100vh; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6">
+<header style="--link: {{hdrFg}}; --linkLine: transparent; background: {{hdrBg}}; color: {{hdrFg}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="Rough.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: {{hdrFg}}"><img src="/_blob/a6853bd6cf31b6c4e55ed4a171f2b562" alt="BeeInBoots logo" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%"><span style="font-weight: 600">beeinboots</span><span style="color: {{hdrMuted}}">/ Maiia Gareeva</span></a>
+<nav style="display: flex; gap: 20px; align-items: center; color: {{hdrFg}}"><a href="Research.dc.html">Research</a><a href="CV.dc.html">CV</a><a href="Photos.dc.html">Photographs</a><a href="PhotoAbout.dc.html">About</a><a href="Rough.dc.html#contact">Contact</a><button type="button" onClick="{{toggle}}" aria-label="Switch between light and dark mode" style="display: inline-flex; align-items: center; gap: 6px; background: transparent; color: {{hdrFg}}; border: 1px solid {{hdrMuted}}; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>{{modeLabel}}</button></nav>
+</div>
+</header>
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px 0; font-size: 12.5px; color: {{muted}}"><a href="Rough.dc.html">home</a> &gt; research</div>
+<main style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px">
+<h1 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Research</h1>
+<p style="margin: 10px 0 32px; color: {{muted}}; max-width: 640px">Two projects so far: machine learning on images, first of leaves, now of brain arteries.</p>
+<a href="Project.dc.html" style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 120px; gap: 24px; padding: 22px 0; border-top: 1px solid {{rule}}; text-decoration: none; align-items: baseline"><span><span style="display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">Robot-assisted mechanical thrombectomy</span><span style="color: {{muted}}">Kowalewski Lab · Oct 2026 — now</span></span><span>Simulator grown from 1 to 25 patient anatomies. Paper submitted to DMD 2027.</span><span style="text-align: right; text-decoration: underline">read →</span></a>
+<a href="GopherEye.dc.html" style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 120px; gap: 24px; padding: 22px 0; border-top: 1px solid {{rule}}; text-decoration: none; align-items: baseline"><span><span style="display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">GopherEye: diagnosing grape leaf disease with a vision-language model</span><span style="color: {{muted}}">Agricultural Robotics Lab · Sep 2025 — May 2026</span></span><span>85.3% accuracy, macro F1 0.861. First-author poster, UROP 2026.</span><span style="text-align: right; text-decoration: underline">read →</span></a>
+<div style="border-top: 1px solid {{rule}}"></div>
+<p style="margin: 28px 0 0; color: {{muted}}">Smaller work: WeatherRAG, a groundedness checker for LLM answers (2026), and 3rd place at the O1 Summit healthcare hackathon (2026). <a href="CV.dc.html">Full CV →</a></p>
+</main>
+<footer id="contact" style="border-top: 1px solid {{rule}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12.5px">
+<span>© 2026 M. Gareeva · Minneapolis, MN</span>
+<span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="https://github.com/maiiagareeva">github</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a></span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"lightTheme":{"editor":"enum","options":["white","paper","light gray"],"default":"white","section":"Theme"},"darkTheme":{"editor":"enum","options":["dark","night"],"default":"dark","section":"Theme"},"blueLinks":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+const T = {
+  'white':      { bg: '#FFFFFF', fg: '#111111', muted: '#444444', faint: '#777777', rule: '#E2E2E2', strong: '#111111', hdrBg: '#111111', hdrFg: '#FFFFFF', hdrMuted: '#9A9A9A', blue: '#1A4FBF' },
+  'paper':      { bg: '#FAF8F3', fg: '#1A1917', muted: '#46433E', faint: '#7A766E', rule: '#E4DFD4', strong: '#1A1917', hdrBg: '#1A1917', hdrFg: '#FAF8F3', hdrMuted: '#A39E94', blue: '#1A4FBF' },
+  'light gray': { bg: '#F3F3F1', fg: '#111111', muted: '#444444', faint: '#737373', rule: '#DADAD7', strong: '#111111', hdrBg: '#FFFFFF', hdrFg: '#111111', hdrMuted: '#737373', blue: '#1A4FBF' },
+  'dark':       { bg: '#121212', fg: '#ECECEA', muted: '#B8B8B4', faint: '#8C8C88', rule: '#2C2C2C', strong: '#ECECEA', hdrBg: '#000000', hdrFg: '#ECECEA', hdrMuted: '#6E6E6A', blue: '#8AB4F8' },
+  'night':      { bg: '#0E1319', fg: '#E6EBF1', muted: '#AEB8C4', faint: '#7F8A97', rule: '#232C38', strong: '#E6EBF1', hdrBg: '#080B0F', hdrFg: '#E6EBF1', hdrMuted: '#5F6B78', blue: '#8AB4F8' }
+};
+const mode = this.state && this.state.mode ? this.state.mode : (this.props.startMode || 'light');
+const name = mode === 'dark' ? (this.props.darkTheme || 'dark') : (this.props.lightTheme || 'white');
+const t = T[name] || T['white'];
+const blue = this.props.blueLinks !== false;
+return Object.assign({}, t, {
+  link: blue ? t.blue : 'inherit',
+  linkLine: blue ? 'transparent' : 'currentColor',
+  modeLabel: mode === 'dark' ? 'Light' : 'Dark',
+  toggle: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' })
+});
+}
+}
+</script>
+</body>
+</html>

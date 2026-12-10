@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project page: GopherEye</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:var(--link,inherit);text-decoration:underline;text-decoration-color:var(--linkLine,currentColor);text-underline-offset:2px}a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+</style>
+</head>
+<body>
+
+
+<div style="--link: #1A4FBF; --linkLine: transparent; background: #FFFFFF; color: #111111; min-height: 100vh; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6">
+<header style="--link: #FFFFFF; --linkLine: transparent; background: #111111; color: #FFFFFF">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="01-home.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><img src="../assets/brand/logo-300.jpg" alt="BeeInBoots logo" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%"><span style="font-weight: 600">beeinboots</span><span style="color: #9A9A9A">/ Maiia Gareeva</span></a>
+<nav style="display: flex; gap: 20px; align-items: center; color: #FFFFFF"><a href="02-research-index.html">Research</a><a href="05-cv.html">CV</a><a href="06-photos-home.html">Photographs</a><a href="09-about.html">About</a><a href="01-home.html#contact">Contact</a><button type="button" aria-label="Switch between light and dark mode" style="display: inline-flex; align-items: center; gap: 6px; background: transparent; color: #FFFFFF; border: 1px solid #9A9A9A; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>Dark</button></nav>
+</div>
+</header>
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px 0; font-size: 12.5px; color: #444444"><a href="01-home.html">home</a> &gt; <a href="02-research-index.html">research</a> &gt; gophereye</div>
+<main style="max-width: 1180px; margin: 0 auto; padding: 18px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<article style="flex: 999 1 620px; min-width: 0">
+<h1 style="margin: 0; font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">GopherEye: a vision-language model that diagnoses grape leaf disease</h1>
+<p style="margin: 12px 0 0; color: #444444">M. Gareeva, C. Shen, N. Padilla, C. Yang · Agricultural Robotics Lab, University of Minnesota · Sep 2025 — May 2026</p>
+<div style="margin-top: 26px; border-left: 3px solid #111111; padding: 2px 0 2px 20px; font-size: 16px"><b>TL;DR.</b> Grapevine diseases are still diagnosed by experts looking at leaves. GopherEye takes a photo of a leaf and returns the disease, the visible symptoms, and a short paragraph of evidence, so a grower can see why the model decided what it did.</div>
+<figure style="margin: 32px 0 0"><button type="button" aria-label="Enlarge image" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in"><img src="../assets/research/gophereye-poster.png" alt="GopherEye research poster" style="display: block; width: 100%; height: auto; border: 1px solid #E2E2E2"></button><figcaption style="margin-top: 8px; font-size: 13px; color: #444444">The poster, UROP Spring Symposium 2026. <a href="#poster">Open full size (PDF)</a></figcaption></figure>
+<h2 style="margin: 44px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">01</span>Approach</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px"><li>BLIP-2 image encoder and Q-Former, connected through a custom projector to Qwen3-1.7B fine-tuned with LoRA.</li><li>Two-stage training: vision-language representation learning, then generative fine-tuning on grape leaf data.</li><li>Data: Niphad Grape Leaf Disease dataset plus our own greenhouse images, 5,840 / 730 / 730 train / val / test.</li></ul>
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">02</span>Results</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #E2E2E2; border-bottom: 1px solid #E2E2E2; padding: 18px 0"><div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">85.3%</div><div style="color: #444444; font-size: 13.5px">accuracy, 730 test images</div></div><div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">0.861</div><div style="color: #444444; font-size: 13.5px">macro F1, 4 classes</div></div><div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">0.49</div><div style="color: #444444; font-size: 13.5px">ROUGE-1 of the written report</div></div></div>
+<p style="margin: 14px 0 0; font-size: 16px">The main error: some Downy Mildew leaves are classified as Healthy.</p>
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">03</span>What I would do next</h2>
+<p style="margin: 0; font-size: 16px">[One or two honest sentences: e.g. balance the Healthy and Downy Mildew classes, compare against a baseline model.]</p>
+<p style="margin: 44px 0 0; display: flex; gap: 24px; flex-wrap: wrap"><a href="02-research-index.html">← all research</a><a href="03-project-thrombectomy.html">next: thrombectomy →</a></p>
+</article>
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 14px">
+<div style=""><div style="font-weight: 600; margin-bottom: 6px">On this page</div><div style="display: flex; flex-direction: column; gap: 2px; color: #444444"><span>01 Approach</span><span>02 Results</span><span>03 What I would do next</span></div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Links</div><div style="display: flex; flex-direction: column; gap: 2px"><a href="#poster">poster (PDF)</a><a href="#data">dataset on Hugging Face</a><a href="#talk">CPPG 2026 lightning talk</a></div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Role</div><div>First author on the poster. Co-built the model pipeline; curated the datasets; ran the evaluation.</div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Tools</div><div>PyTorch, LAVIS, Hugging Face, LoRA</div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Support</div><div>NSF I-Corps; Minnesota Supercomputing Institute</div></div>
+</aside>
+</main>
+<footer id="contact" style="border-top: 1px solid #E2E2E2">
+<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12.5px">
+<span>© 2026 M. Gareeva · Minneapolis, MN</span>
+<span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="https://github.com/maiiagareeva">github</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a></span>
+</div>
+</footer>
+
+</div>
+
+
+</body>
+</html>

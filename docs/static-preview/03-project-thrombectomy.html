@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project page: robot-assisted thrombectomy</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:var(--link,inherit);text-decoration:underline;text-decoration-color:var(--linkLine,currentColor);text-underline-offset:2px}a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+</style>
+</head>
+<body>
+
+
+<div style="--link: #1A4FBF; --linkLine: transparent; background: #FFFFFF; color: #111111; min-height: 100vh; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6">
+
+<header style="--link: #FFFFFF; --linkLine: transparent; background: #111111; color: #FFFFFF">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="01-home.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><img src="../assets/brand/logo-300.jpg" alt="BeeInBoots logo" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%"><span style="font-weight: 600">beeinboots</span><span style="color: #9A9A9A">/ Maiia Gareeva</span></a>
+<nav style="display: flex; gap: 20px; align-items: center; color: #FFFFFF"><a href="02-research-index.html">Research</a><a href="05-cv.html">CV</a><a href="06-photos-home.html">Photographs</a><a href="09-about.html">About</a><a href="01-home.html#contact">Contact</a><button type="button" aria-label="Switch between light and dark mode" style="display: inline-flex; align-items: center; gap: 6px; background: transparent; color: #FFFFFF; border: 1px solid #9A9A9A; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>Dark</button></nav>
+</div>
+</header>
+
+<div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px 0; font-size: 12.5px; color: #444444"><a href="01-home.html">home</a> &gt; <a href="02-research-index.html">research</a> &gt; thrombectomy</div>
+
+<main style="max-width: 1180px; margin: 0 auto; padding: 18px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+<article style="flex: 999 1 620px; min-width: 0">
+<h1 style="margin: 0; font-size: 38px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Robot-assisted mechanical thrombectomy: vessel data for catheter navigation</h1>
+<p style="margin: 12px 0 0; color: #444444">Undergraduate researcher · Kowalewski Lab, Minnesota Robotics Institute · Oct 2026 — present</p>
+
+<div style="margin-top: 26px; border-left: 3px solid #111111; padding: 2px 0 2px 20px; font-size: 16px">
+<b>TL;DR.</b> In a thrombectomy, a surgeon steers a catheter through the brain's arteries to pull out a stroke-causing clot. Our lab is building a robot to help, and trains it in a simulator. I wrote the Python pipelines that grew that simulator from 1 to 25 patient anatomies.
+</div>
+
+<figure style="margin: 32px 0 0">
+<button type="button" aria-label="Enlarge image" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in"><img src="../assets/research/topbrain-ct-slices.png" alt="Three axial CT angiography slices with labeled vessel cross-sections circled in green" style="display: block; width: 100%; height: auto; background: #000000"></button>
+<figcaption style="margin-top: 8px; font-size: 13px; color: #444444">Three axial slices (S 1461–1475) of a TopBrain 2025 CT angiogram, with labeled vessel cross-sections.</figcaption>
+</figure>
+
+<h2 style="margin: 44px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">01</span>Problem</h2>
+<p style="margin: 0; font-size: 16px">Every patient's arteries are shaped differently, so a navigation policy has to be trained and tested on many anatomies. The simulator started with one.</p>
+
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">02</span>What I built</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px">
+<li>Python pipelines that turn CT angiograms (TopBrain 2025) into vessel trees with artery centerlines, radii, and catheter routes from the internal carotid to the middle cerebral artery.</li>
+<li>The same pipeline extended to TopCoW 2024, for more variety in patient anatomy.</li>
+<li>A general JSON ground-truth format that exports simulator state for reinforcement-learning training of autonomous catheter navigation.</li>
+</ul>
+
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">03</span>Results</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #E2E2E2; border-bottom: 1px solid #E2E2E2; padding: 18px 0">
+<div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">1 → 25</div><div style="color: #444444; font-size: 13.5px">patient anatomies in the simulator</div></div>
+<div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">2</div><div style="color: #444444; font-size: 13.5px">public datasets: TopBrain 2025, TopCoW 2024</div></div>
+<div><div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em">DMD 2027</div><div style="color: #444444; font-size: 13.5px">co-authored paper, submitted</div></div>
+</div>
+
+<h2 style="margin: 40px 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em"><span style="font-weight: 500; font-size: 15px; color: #777777; margin-right: 12px">04</span>What's next</h2>
+<p style="margin: 0; font-size: 16px">Going beyond segmentation: reading CT to describe vessels and blood flow.</p>
+
+<p style="margin: 44px 0 0; display: flex; gap: 24px; flex-wrap: wrap"><a href="02-research-index.html">← all research</a><a href="04-project-gophereye.html">next: GopherEye →</a></p>
+</article>
+
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 14px">
+<div><div style="font-weight: 600; margin-bottom: 6px">On this page</div><div style="display: flex; flex-direction: column; gap: 2px; color: #444444"><span>01 Problem</span><span>02 What I built</span><span>03 Results</span><span>04 What's next</span></div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Links</div><div style="display: flex; flex-direction: column; gap: 2px"><a href="#p">Foley et al., "Predicting Robotic Catheter Navigation Success In Silico for Automated Mechanical Thrombectomy" (submitted, DMD 2027)</a><a href="#p">lab page</a><a href="#p">code [if public]</a></div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Role</div><div>Undergraduate researcher: data pipelines, ground truth</div></div>
+<div style="border-top: 1px solid #E2E2E2; padding-top: 14px"><div style="font-weight: 600; margin-bottom: 6px">Tools</div><div>Python, [libraries], [imaging tools]</div></div>
+</aside>
+</main>
+
+<footer id="contact" style="border-top: 1px solid #E2E2E2">
+<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12.5px">
+<span>© 2026 M. Gareeva · Minneapolis, MN</span>
+<span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="https://github.com/maiiagareeva">github</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a></span>
+</div>
+</footer>
+
+
+</div>
+
+
+</body>
+</html>

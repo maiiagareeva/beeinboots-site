@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home, theme experiments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:var(--link,inherit);text-decoration:underline;text-decoration-color:var(--linkLine,currentColor);text-underline-offset:2px}a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+</style>
+</helmet>
+<div style="--link: {{link}}; --linkLine: {{linkLine}}; background: {{bg}}; color: {{fg}}; min-height: 100vh; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6">
+
+<header style="--link: {{hdrFg}}; --linkLine: transparent; background: {{hdrBg}}; color: {{hdrFg}}; border-bottom: 4px solid {{accent}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: {{hdrFg}}"><img src="/_blob/a6853bd6cf31b6c4e55ed4a171f2b562" alt="BeeInBoots logo" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%"><span style="font-weight: 600">beeinboots</span><span style="color: {{hdrMuted}}">/ Maiia Gareeva</span></a>
+<nav style="display: flex; gap: 20px; align-items: center; color: {{hdrFg}}"><a href="Research.dc.html">Research</a><a href="CV.dc.html">CV</a><a href="Photos.dc.html">Photographs</a><a href="PhotoAbout.dc.html">About</a><a href="#contact">Contact</a><button type="button" onClick="{{toggle}}" aria-label="Switch between light and dark mode" style="display: inline-flex; align-items: center; gap: 6px; background: transparent; color: {{hdrFg}}; border: 1px solid {{hdrMuted}}; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>{{modeLabel}}</button></nav>
+</div>
+</header>
+
+
+<main id="top" style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<div style="flex: 999 1 600px; min-width: 0">
+<h1 style="margin: 0; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Maiia Gareeva</h1>
+<p style="margin: 8px 0 0; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 19px; color: {{muted}}">Data science and statistics student. I build data for robot-assisted stroke treatment.</p>
+<p style="margin: 10px 0 0">Junior, University of Minnesota Twin Cities · Kowalewski Lab, Minnesota Robotics Institute</p>
+
+<div style="margin-top: 26px; border-left: 3px solid {{strong}}; padding: 2px 0 2px 20px; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6">
+<b>Abstract.</b> Junior in Data Science and Statistical Science (B.S. in both, May 2028). Since October 2026 I have been an undergraduate researcher in the Kowalewski Lab, building the data for a robot that steers a catheter during mechanical thrombectomy, a stroke treatment: my pipelines turn CT angiograms (TopBrain 2025, TopCoW 2024) into vessel trees and grew the lab's simulator from 1 to 25 patient anatomies. Before that, in the Agricultural Robotics Lab, I built GopherEye: a vision-language model that diagnoses grape leaf disease from a photo and writes a short report with the visual evidence. Next: interpreting CT imaging beyond segmentation, and a master's in Europe. I grew up in Ufa and Moscow, lived in Turkey, and now study in Minneapolis.
+</div>
+
+<table style="margin-top: 20px; border-collapse: collapse; width: 100%; font-size: 13.5px">
+<tr style="border-top: 1px solid {{rule}}"><td style="padding: 7px 16px 7px 0; width: 120px; vertical-align: top; font-weight: 600">Methods</td><td style="padding: 7px 0">statistical modeling, regression, ML evaluation, vision-language models, LoRA fine-tuning</td></tr>
+<tr style="border-top: 1px solid {{rule}}"><td style="padding: 7px 16px 7px 0; vertical-align: top; font-weight: 600">Tools</td><td style="padding: 7px 0">python, pytorch, hugging face, r, sql, aws bedrock, git</td></tr>
+<tr style="border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}"><td style="padding: 7px 16px 7px 0; vertical-align: top; font-weight: 600">Languages</td><td style="padding: 7px 0">Russian, English, German (learning)</td></tr>
+</table>
+
+<h2 id="work" style="margin: 44px 0 12px; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em"><span style="font-family: 'Geist', Helvetica, Arial, sans-serif; font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">01</span>Current work</h2>
+<p style="margin: 0; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.6"><b>Robot-assisted mechanical thrombectomy.</b> Undergraduate researcher, Kowalewski Lab, since Oct 2026. Grew the lab's simulator from 1 to 25 patient anatomies; designed the ground-truth format for RL training of catheter navigation. Co-author on a paper submitted to DMD 2027. <a href="Project.dc.html">[project]</a></p>
+
+<h2 id="cv" style="margin: 40px 0 12px; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em"><span style="font-family: 'Geist', Helvetica, Arial, sans-serif; font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">02</span>Submission history</h2>
+<div style="line-height: 1.9">
+<div>[v1] 2025-09 — 2026-05 &nbsp;research analyst, Agricultural Robotics Lab: GopherEye</div>
+<div>[v2] 2026-04 &nbsp;O1 Summit hackathon, healthcare: 3rd / 50+</div>
+<div>[v3] 2026-06 — 2026-08 &nbsp;WeatherRAG, summer project</div>
+<div style="font-weight: 600">[v4] 2026-10 — now &nbsp;Kowalewski Lab, thrombectomy <span style="background: {{accent}}; color: {{badgeFg}}; padding: 0 6px">current</span></div>
+</div>
+
+<h2 style="margin: 40px 0 12px; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em"><span style="font-family: 'Geist', Helvetica, Arial, sans-serif; font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">03</span>Papers and posters</h2>
+<ol style="margin: 0; padding-left: 26px; font-size: 15.5px; line-height: 1.55">
+<li style="margin-bottom: 14px"><a href="#a">E. Foley</a>, <a href="#a">A. Reischer</a>, <a href="#a"><b>M. Gareeva</b></a>, <a href="#a">D. F. Keefe</a>, <a href="#a">T. M. Kowalewski</a>. Predicting robotic catheter navigation success in silico for automated mechanical thrombectomy. <i>Design of Medical Devices Conference (DMD)</i>, 2027. Submitted.</li>
+<li style="margin-bottom: 14px"><a href="#a"><b>M. Gareeva</b></a>, <a href="#a">C. Shen</a>, <a href="#a">N. Padilla</a>, <a href="#a">C. Yang</a>. GopherEye: multimodal vision-language model for automated grape leaf disease diagnosis. Poster, UROP Spring Symposium, University of Minnesota, 2026; lightning talk, CPPG 2026 Symposium.<br><span style="color: {{muted}}">BLIP-2 Q-Former + LoRA-tuned Qwen3-1.7B. 4 classes, 730 test images: 85.3% accuracy, macro F1 0.861, plus a written report of the visual evidence.</span> <span style="font-size: 13px"><a href="#p2">[poster]</a> <a href="#p2">[dataset]</a></span></li>
+</ol>
+
+<h2 id="interests" style="margin: 40px 0 6px; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em"><span style="font-family: 'Geist', Helvetica, Arial, sans-serif; font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">04</span>Interests</h2>
+<p style="margin: 0 0 18px; color: {{muted}}">Outside the lab I am usually outdoors. If any of these is yours too, write to me.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px"><div style="padding-top: 0"><div style="font-weight: 600; font-size: 16px">Street photography</div><div style="margin-top: 4px; color: {{muted}}">Strangers, cities, light. It has its own site.</div></div><div style="padding-top: 0"><div style="font-weight: 600; font-size: 16px">Trails</div><div style="margin-top: 4px; color: {{muted}}">Hiking, skiing, snowboarding, skating, rafting: anything outdoors, usually with a camera.</div></div><div style="padding-top: 0"><div style="font-weight: 600; font-size: 16px">Music</div><div style="margin-top: 4px; color: {{muted}}">Russian rock and metal. [your bands]</div></div></div>
+<p style="margin: 18px 0 0"><a href="Photos.dc.html">Photographs: a separate site ↗</a></p>
+
+<h2 id="contact" style="margin: 48px 0 10px; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em"><span style="font-family: 'Geist', Helvetica, Arial, sans-serif; font-weight: 500; font-size: 15px; color: {{faint}}; margin-right: 12px">05</span>Contact</h2>
+<p style="margin: 0 0 10px; color: {{muted}}">Research positions, internships, collaborations: eager to be involved</p>
+<p style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; gap: 4px 28px"><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a><a href="tel:+19522195728">+1 (952) 219-5728</a><a href="tel:+79267184618">+7 (926) 718-46-18</a></p>
+<p style="margin: 8px 0 0; display: flex; gap: 20px; flex-wrap: wrap"><a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a><a href="https://github.com/maiiagareeva">github</a><a href="CV.dc.html">cv</a></p>
+</div>
+
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0">
+<button type="button" onClick="{{zoom1}}" aria-label="Enlarge image" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in"><img src="/_blob/797d5b6322868aa96510ec19d23c48fa" alt="Portrait of Maiia Gareeva" style="display: block; width: 100%; height: auto; aspect-ratio: 3/4"></button>
+<figcaption style="margin-top: 6px; font-size: 12.5px">The author, 2026.</figcaption>
+</figure>
+<div>
+<div style="font-weight: 600; margin-bottom: 6px">Access</div>
+<div style="display: flex; flex-direction: column; gap: 2px"><a href="CV.dc.html">cv.pdf</a><a href="https://github.com/maiiagareeva">github</a><a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a></div>
+</div>
+<div id="photos">
+<div style="font-weight: 600; margin-bottom: 6px">Photographs</div>
+<div>Street photography and people I meet. <a href="Photos.dc.html">open the photo site ↗</a></div>
+</div>
+<div style="padding-top: 14px; border-top: 1px solid {{rule}}; font-size: 12.5px; display: flex; gap: 10px; align-items: flex-start">
+<button type="button" onClick="{{openLogo}}" aria-label="Enlarge the BeeInBoots logo" style="flex: none; padding: 0; border: 0; background: transparent; cursor: zoom-in"><img src="/_blob/a6853bd6cf31b6c4e55ed4a171f2b562" alt="BeeInBoots logo" style="display: block; width: 40px; height: 40px; object-fit: cover"></button>
+<span><b>beeinboots</b>: Майя → Пчёлка Майя. Boots for mountains.</span>
+</div>
+</aside>
+</main>
+
+<footer style="border-top: 1px solid {{rule}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12.5px">
+<span>© 2026 M. Gareeva · Minneapolis, MN</span>
+<span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a></span>
+</div>
+</footer>
+
+<sc-if value="{{logoOpen}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box"><button type="button" onClick="{{closeLogo}}" aria-label="Close the enlarged logo" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: zoom-out"></button><figure style="position: relative; margin: 0; text-align: center; color: #FFFFFF"><img src="/_blob/60420bc2c9236d09a208a0a7682f38bd" alt="BeeInBoots logo, enlarged: a honey-yellow bee between two white boots on a red background" style="display: block; width: min(80vmin, 640px); height: auto"><figcaption style="margin-top: 10px; font-size: 13px; color: #D0D0D0">beeinboots: Майя → Пчёлка Майя. I drew this logo myself, back in the day.<br><span style="color: #9A9A9A">Click anywhere to close.</span></figcaption></figure></div></sc-if>
+<sc-if value="{{lbOpen}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box"><button type="button" onClick="{{lbClose}}" aria-label="Close the enlarged image" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: zoom-out"></button><figure style="position: relative; margin: 0; text-align: center"><img src="{{lbSrc}}" alt="{{lbAlt}}" style="display: block; max-width: 92vw; max-height: 84vh; width: auto; height: auto; object-fit: contain; margin: 0 auto"><figcaption style="margin-top: 10px; font-size: 13px; color: #D0D0D0">{{lbCap}}<br><span style="color: rgb(154, 154, 154)">Click anywhere to close.</span></figcaption></figure></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"lightTheme":{"editor":"enum","options":["white","paper","light gray"],"default":"white","section":"Theme"},"darkTheme":{"editor":"enum","options":["dark","night"],"default":"dark","section":"Theme"},"blueLinks":{"editor":"boolean","default":true,"section":"Theme"},"accent":{"editor":"color","default":"","options":["#111111","#B3140F","#1F3A5F","#E2531F"],"section":"Theme"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+renderVals() {
+const T = {
+  'white':      { bg: '#FFFFFF', fg: '#111111', muted: '#444444', faint: '#777777', rule: '#E2E2E2', strong: '#111111', hdrBg: '#111111', hdrFg: '#FFFFFF', hdrMuted: '#9A9A9A', blue: '#1A4FBF' },
+  'paper':      { bg: '#FAF8F3', fg: '#1A1917', muted: '#46433E', faint: '#7A766E', rule: '#E4DFD4', strong: '#1A1917', hdrBg: '#1A1917', hdrFg: '#FAF8F3', hdrMuted: '#A39E94', blue: '#1A4FBF' },
+  'light gray': { bg: '#F3F3F1', fg: '#111111', muted: '#444444', faint: '#737373', rule: '#DADAD7', strong: '#111111', hdrBg: '#FFFFFF', hdrFg: '#111111', hdrMuted: '#737373', blue: '#1A4FBF' },
+  'dark':       { bg: '#121212', fg: '#ECECEA', muted: '#B8B8B4', faint: '#8C8C88', rule: '#2C2C2C', strong: '#ECECEA', hdrBg: '#000000', hdrFg: '#ECECEA', hdrMuted: '#6E6E6A', blue: '#8AB4F8' },
+  'night':      { bg: '#0E1319', fg: '#E6EBF1', muted: '#AEB8C4', faint: '#7F8A97', rule: '#232C38', strong: '#E6EBF1', hdrBg: '#080B0F', hdrFg: '#E6EBF1', hdrMuted: '#5F6B78', blue: '#8AB4F8' }
+};
+const mode = this.state && this.state.mode ? this.state.mode : (this.props.startMode || 'dark');
+const name = mode === 'dark' ? (this.props.darkTheme || 'dark') : (this.props.lightTheme || 'white');
+const t = T[name] || T['white'];
+const blue = this.props.blueLinks !== false;
+const accent = this.props.accent || t.strong;
+const lb = this.state && this.state.lb;
+const z = (src, alt, cap) => () => this.setState({ lb: { src: src, alt: alt, cap: cap } });
+return Object.assign({}, t, {
+  lbOpen: !!lb, lbSrc: lb ? lb.src : '', lbAlt: lb ? lb.alt : '', lbCap: lb ? lb.cap : '',
+  lbClose: () => this.setState({ lb: null }),
+  zoom1: z('/_blob/797d5b6322868aa96510ec19d23c48fa', 'Portrait of Maiia Gareeva', 'Maiia Gareeva, 2026.'),
+  accent: accent,
+  badgeFg: this.props.accent ? '#FFFFFF' : t.bg,
+  link: blue ? t.blue : 'inherit',
+  linkLine: blue ? 'transparent' : 'currentColor',
+  modeLabel: mode === 'dark' ? 'Light' : 'Dark',
+  toggle: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+  logoOpen: !!(this.state && this.state.logoOpen),
+  openLogo: () => this.setState({ logoOpen: true }),
+  closeLogo: () => this.setState({ logoOpen: false })
+});
+}
+}
+</script>
+</body>
+</html>

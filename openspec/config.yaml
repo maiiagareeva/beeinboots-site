@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Project: BeeInBoots, the personal website of Maiia Gareeva (UMN junior, B.S. Data Science
+  + B.S. Statistical Science, May 2028). Two "rooms" in one Astro site:
+  - Research site (arXiv-like, "rough scientist"): /, /research, /research/thrombectomy,
+    /research/gophereye, /cv. Black header, light/dark toggle, blue arXiv-style links.
+  - Photo site (quiet, light grey #F4F4F2): /photos, /photos/[series], /photos/found, /about.
+  Audience: hiring managers and professors; strangers she photographed.
+
+  The design is FINAL. Source of truth, in priority order:
+  1. docs/design-reference/*.dc.html (exact inline styles; {{tokens}} = theme variables,
+     <sc-if> = lightbox, /_blob/<id> = images, mapping in docs/SPEC.md §6)
+  2. docs/static-preview/*.html (same pages, tokens resolved, opens in a browser)
+  3. docs/design-reference/screenshots/*.png (1440 px and 390 px; fallback font, real font is Geist)
+  4. docs/SPEC.md (behaviour), docs/CONTENT.md (facts), docs/OPEN_ITEMS.md (placeholders)
+
+  Stack: Astro (latest stable, static output, TypeScript strict), plain CSS custom properties,
+  astro:assets for AVIF/WebP, @fontsource/geist, @astrojs/sitemap, npm, Node 20+.
+  Hosting: GitHub maiiagareeva/beeinboots-site -> Vercel project maiiagareeva-beeinboots.
+
+  Hard rules: implement the design exactly, never redesign; Geist only (no serif, no monospace);
+  never invent copy; keep [bracketed placeholders] verbatim; keep the owner's wording even
+  with spelling errors (see OPEN_ITEMS); light theme is the default; never push or deploy
+  without the owner saying so in the session.
+
+rules:
+  proposal:
+    - Name which docs/design-reference files and docs/SPEC.md sections the change implements.
+    - List what is explicitly out of scope so the change stays small.
+  specs:
+    - Every requirement uses SHALL and has at least one scenario in WHEN/THEN form.
+    - Visual requirements reference the design file and screenshot they must match.
+  design:
+    - Prefer the simplest Astro-native solution; no UI framework, no CSS framework.
+  tasks:
+    - Group tasks by area, numbered 1.1, 1.2 ...; end with a verification group that compares
+      localhost to docs/static-preview and the screenshots at 1440 px and 390 px.
+    - The last task is always "Report to the owner what to check and stop".

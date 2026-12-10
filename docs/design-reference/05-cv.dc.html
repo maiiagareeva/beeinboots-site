@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:var(--link,inherit);text-decoration:underline;text-decoration-color:var(--linkLine,currentColor);text-underline-offset:2px}a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
+</style>
+</helmet>
+<div style="--link: {{link}}; --linkLine: {{linkLine}}; background: {{bg}}; color: {{fg}}; min-height: 100vh; font-family: 'Geist', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6">
+
+<header style="--link: {{hdrFg}}; --linkLine: transparent; background: {{hdrBg}}; color: {{hdrFg}}">
+<div style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<a href="Rough.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: {{hdrFg}}"><img src="/_blob/a6853bd6cf31b6c4e55ed4a171f2b562" alt="BeeInBoots logo" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%"><span style="font-weight: 600">beeinboots</span><span style="color: {{hdrMuted}}">/ archive of M. Gareeva</span></a>
+<nav style="display: flex; gap: 20px; align-items: center; color: {{hdrFg}}"><a href="Research.dc.html">Research</a><a href="CV.dc.html">CV</a><a href="Photos.dc.html">Photographs</a><a href="PhotoAbout.dc.html">About</a><a href="Rough.dc.html#contact">Contact</a><button type="button" onClick="{{toggle}}" aria-label="Switch between light and dark mode" style="display: inline-flex; align-items: center; gap: 6px; background: transparent; color: {{hdrFg}}; border: 1px solid {{hdrMuted}}; border-radius: 999px; padding: 2px 10px; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg>{{modeLabel}}</button></nav>
+</div>
+</header>
+
+<div style="max-width: 860px; margin: 0 auto; padding: 12px 24px 0; font-size: 12.5px; color: {{muted}}"><a href="Rough.dc.html">home</a> &gt; cv &nbsp;·&nbsp; [last revised 9 Dec 2026]</div>
+
+<main style="max-width: 860px; margin: 0 auto; padding: 18px 24px 64px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap">
+<div>
+<h1 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.03em">Maiia Gareeva</h1>
+<p style="margin: 8px 0 0; color: {{muted}}">Minneapolis, MN · <a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="tel:+19522195728">+1 (952) 219-5728</a> · <a href="tel:+79267184618">+7 (926) 718-46-18</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a> · <a href="https://github.com/maiiagareeva">github</a></p>
+</div>
+<a href="#pdf" style="background: {{strong}}; color: {{bg}}; padding: 10px 18px; text-decoration: none; font-weight: 500">Download PDF ↓</a>
+</div>
+
+<h2 style="margin: 44px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: {{faint}}">EDUCATION</h2>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px 24px; border-top: 1px solid {{rule}}; margin-top: 8px; padding-top: 14px">
+<div style="color: {{muted}}">2024 — May 2028</div>
+<div><b>University of Minnesota Twin Cities</b><br>B.S. Data Science · B.S. Statistical Science · GPA 3.87/4.0<br><span style="color: {{muted}}">Global Excellence Scholarship; Jawaid and Helen Elahi Scholarship</span></div>
+</div>
+<h2 style="margin: 36px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: {{faint}}">RESEARCH EXPERIENCE</h2>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px 24px; border-top: 1px solid {{rule}}; margin-top: 8px; padding-top: 14px">
+<div style="color: {{muted}}">Oct 2026 — now</div>
+<div><b>Undergraduate researcher</b>, Kowalewski Lab, Minnesota Robotics Institute<br>Grew the lab's mechanical thrombectomy simulator from 1 to 25 patient anatomies with Python pipelines that turn CT angiograms (TopBrain 2025, TopCoW 2024) into vessel trees with centerlines, radii and catheter routes. Designed a JSON ground-truth format for RL training of catheter navigation. <a href="Project.dc.html">project →</a></div>
+<div style="color: {{muted}}">Sep 2025 — May 2026</div>
+<div><b>Data science and research analyst</b>, Agricultural Robotics Lab<br>Co-built GopherEye, a vision-language model (BLIP-2 Q-Former + LoRA-tuned Qwen3-1.7B) that diagnoses grape leaf disease and explains the evidence: 85.3% accuracy, macro F1 0.861 on 730 test images. Curated the multimodal Hugging Face datasets.</div>
+</div>
+<h2 style="margin: 36px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: {{faint}}">PUBLICATIONS AND TALKS</h2>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px 24px; border-top: 1px solid {{rule}}; margin-top: 8px; padding-top: 14px">
+<div style="color: {{muted}}">2027</div>
+<div>E. Foley, A. Reischer, <b>M. Gareeva</b>, D. F. Keefe, T. M. Kowalewski. Predicting robotic catheter navigation success in silico for automated mechanical thrombectomy. <i>DMD 2027</i>. Submitted.</div>
+<div style="color: {{muted}}">May 2026</div>
+<div>Lightning talk and poster, CPPG 2026 Symposium: plant leaf disease detection.</div>
+<div style="color: {{muted}}">Spring 2026</div>
+<div>Poster (first author), UROP Spring Symposium: GopherEye.</div>
+</div>
+<h2 style="margin: 36px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: {{faint}}">PROJECTS AND AWARDS</h2>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px 24px; border-top: 1px solid {{rule}}; margin-top: 8px; padding-top: 14px">
+<div style="color: {{muted}}">Apr 2026</div>
+<div><b>O1 Summit AI agents hackathon</b>, healthcare track: 3rd of 50+ teams. Vision-language model for real-time medical video analysis.</div>
+<div style="color: {{muted}}">Jun — Aug 2026</div>
+<div><b>WeatherRAG</b>: data-validation pipeline for LLM answers with a reference-free groundedness checker (consistency 1.0 → 3.7 of 5).</div>
+<div style="color: {{muted}}">Fall 2025</div>
+<div><b>AI-LEAF Undergraduate Scholars Program</b> (AAU), selected participant.</div>
+</div>
+<h2 style="margin: 36px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: {{faint}}">TEACHING</h2>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px 24px; border-top: 1px solid {{rule}}; margin-top: 8px; padding-top: 14px">
+<div style="color: {{muted}}">Aug 2026 — now</div>
+<div><b>Peer tutor</b>, Tutoring and Academic Success Center: probability, regression, hypothesis testing and Python for 25+ students.</div>
+</div>
+<h2 style="margin: 36px 0 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: {{faint}}">SKILLS AND LANGUAGES</h2>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 24px; border-top: 1px solid {{rule}}; margin-top: 8px; padding-top: 14px">
+<div style="color: {{muted}}">Programming</div>
+<div>Python (pandas, NumPy), SQL (PostgreSQL), R, Java, C++</div>
+<div style="color: {{muted}}">ML</div>
+<div>PyTorch, Hugging Face, fine-tuning, LoRA, BLIP-2, AWS Bedrock</div>
+<div style="color: {{muted}}">Tools</div>
+<div>Git, Jupyter, Figma, Google Earth Engine, ArcGIS Pro</div>
+<div style="color: {{muted}}">Languages</div>
+<div>Russian (native), English (fluent), German (beginner)</div>
+</div>
+</main>
+
+<footer id="contact" style="border-top: 1px solid {{rule}}">
+<div style="max-width: 860px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; font-size: 12.5px">
+<span>© 2026 M. Gareeva</span>
+<span>the PDF is generated from this page, so both stay in sync</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Theme"},"lightTheme":{"editor":"enum","options":["white","paper","light gray"],"default":"white","section":"Theme"},"darkTheme":{"editor":"enum","options":["dark","night"],"default":"dark","section":"Theme"},"blueLinks":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":1650}}'>
+class Component extends DCLogic {
+renderVals() {
+const T = {
+  'white':      { bg: '#FFFFFF', fg: '#111111', muted: '#444444', faint: '#777777', rule: '#E2E2E2', strong: '#111111', hdrBg: '#111111', hdrFg: '#FFFFFF', hdrMuted: '#9A9A9A', blue: '#1A4FBF' },
+  'paper':      { bg: '#FAF8F3', fg: '#1A1917', muted: '#46433E', faint: '#7A766E', rule: '#E4DFD4', strong: '#1A1917', hdrBg: '#1A1917', hdrFg: '#FAF8F3', hdrMuted: '#A39E94', blue: '#1A4FBF' },
+  'light gray': { bg: '#F3F3F1', fg: '#111111', muted: '#444444', faint: '#737373', rule: '#DADAD7', strong: '#111111', hdrBg: '#FFFFFF', hdrFg: '#111111', hdrMuted: '#737373', blue: '#1A4FBF' },
+  'dark':       { bg: '#121212', fg: '#ECECEA', muted: '#B8B8B4', faint: '#8C8C88', rule: '#2C2C2C', strong: '#ECECEA', hdrBg: '#000000', hdrFg: '#ECECEA', hdrMuted: '#6E6E6A', blue: '#8AB4F8' },
+  'night':      { bg: '#0E1319', fg: '#E6EBF1', muted: '#AEB8C4', faint: '#7F8A97', rule: '#232C38', strong: '#E6EBF1', hdrBg: '#080B0F', hdrFg: '#E6EBF1', hdrMuted: '#5F6B78', blue: '#8AB4F8' }
+};
+const mode = this.state && this.state.mode ? this.state.mode : (this.props.startMode || 'light');
+const name = mode === 'dark' ? (this.props.darkTheme || 'dark') : (this.props.lightTheme || 'white');
+const t = T[name] || T['white'];
+const blue = this.props.blueLinks !== false;
+return Object.assign({}, t, {
+  link: blue ? t.blue : 'inherit',
+  linkLine: blue ? 'transparent' : 'currentColor',
+  modeLabel: mode === 'dark' ? 'Light' : 'Dark',
+  toggle: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' })
+});
+}
+}
+</script>
+</body>
+</html>
