@@ -1,5 +1,5 @@
 ## Why
-The owner wants the code on GitHub and the site public at https://maiiagareeva-beeinboots.vercel.app (the URL already on her CV).
+The owner wants the code on GitHub and the site public at https://maiiagareeva-beeinboots.vercel.app (the URL already on her CV). Right now, the other website is already running under this, stop it. I want this website to be available under this domain.
 
 ## What Changes
 - Create the public GitHub repo maiiagareeva/beeinboots-site with gh and push main (docs/DEPLOY.md §1).

@@ -5,3 +5,9 @@ dist/
 .env
 .env.*
 .DS_Store
+
+# logs
+npm-debug.log*
+
+# full-size photo exports: web copies are made with `npm run import-photos`
+photo-originals/

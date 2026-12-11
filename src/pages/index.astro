@@ -1,0 +1,371 @@
+---
+// Home: docs/design-reference/01-home.dc.html (dark look: 10-home-dark-reference.dc.html).
+import ResearchLayout from '../layouts/ResearchLayout.astro';
+import { Picture } from 'astro:assets';
+import Photo from '../components/Photo.astro';
+import { zoomSrc } from '../lib/images';
+import portrait from '../assets/portraits/portrait-standing-home.jpg';
+import logo from '../assets/brand/logo-300.jpg';
+import logo1000 from '../assets/brand/logo-1000.jpg';
+import logo2000 from '../assets/brand/logo-full-2000.png';
+
+const portraitZoom = await zoomSrc(portrait);
+const logoZoom = await zoomSrc(logo1000, 1000);
+const logoZoom2x = await zoomSrc(logo2000, 2000);
+---
+
+<ResearchLayout
+  variant="home"
+  title="Maiia Gareeva"
+  description="Junior in Data Science and Statistical Science (B.S. in both, May 2028)."
+>
+  <main id="top">
+    <div class="col">
+      <h1>Maiia Gareeva</h1>
+      <p class="lede">Data science and statistics student. I build data for robot-assisted stroke treatment.</p>
+      <p class="affil">Junior, University of Minnesota Twin Cities · Kowalewski Lab, Minnesota Robotics Institute</p>
+
+      <div class="abstract">
+        <b>Abstract.</b> Junior in Data Science and Statistical Science (B.S. in both, May 2028). Since October 2026 I have
+        been an undergraduate researcher in the Kowalewski Lab, building the data for a robot that steers a catheter during
+        mechanical thrombectomy, a stroke treatment: my pipelines turn CT angiograms (TopBrain 2025, TopCoW 2024) into vessel
+        trees and grew the lab's simulator from 1 to 25 patient anatomies. Before that, in the Agricultural Robotics Lab, I
+        built GopherEye: a vision-language model that diagnoses grape leaf disease from a photo and writes a short report with
+        the visual evidence. Next: interpreting CT imaging beyond segmentation, and a master's in Europe. I grew up in Ufa and
+        Moscow, lived in Turkey, and now study in Minneapolis.
+      </div>
+
+      <table class="facts">
+        <tbody>
+        <tr><td class="k k-first">Methods</td><td class="v">statistical modeling, regression, ML evaluation, vision-language models, LoRA fine-tuning</td></tr>
+        <tr><td class="k">Tools</td><td class="v">python, pytorch, hugging face, r, sql, aws bedrock, git</td></tr>
+        <tr class="last"><td class="k">Languages</td><td class="v">Russian, English, German (learning)</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="work" class="sec s01"><span class="num">01</span>Current work</h2>
+      <p class="body16">
+        <b>Robot-assisted mechanical thrombectomy.</b> Undergraduate researcher, Kowalewski Lab, since Oct 2026. Grew the lab's
+        simulator from 1 to 25 patient anatomies; designed the ground-truth format for RL training of catheter navigation.
+        Co-author on a paper submitted to DMD 2027. <a href="/research/thrombectomy">[project]</a>
+      </p>
+
+      <h2 id="cv" class="sec s02"><span class="num">02</span>Submission history</h2>
+      <div class="history">
+        <div>[v1] 2025-09 — 2026-05 &nbsp;research analyst, Agricultural Robotics Lab: GopherEye</div>
+        <div>[v2] 2026-04 &nbsp;O1 Summit hackathon, healthcare: 3rd / 50+</div>
+        <div>[v3] 2026-06 — 2026-08 &nbsp;WeatherRAG, summer project</div>
+        <div class="now">[v4] 2026-10 — now &nbsp;Kowalewski Lab, thrombectomy <span class="badge">current</span></div>
+      </div>
+
+      <h2 class="sec s03"><span class="num">03</span>Papers and posters</h2>
+      <ol class="papers">
+        <li>
+          <a href="#a">E. Foley</a>, <a href="#a">A. Reischer</a>, <a href="#a"><b>M. Gareeva</b></a>, <a href="https://ivlab.cs.umn.edu/">D. F. Keefe</a>, <a href="https://mrdlab.github.io/">T. M. Kowalewski</a>. Predicting robotic catheter navigation success in silico for automated mechanical
+          thrombectomy. <i>Design of Medical Devices Conference (DMD)</i>, 2027. Submitted.
+        </li>
+        <li>
+          <a href="#a"><b>M. Gareeva</b></a>, <a href="#a">C. Shen</a>, <a href="#a">N. Padilla</a>, <a href="https://bbe.umn.edu/people/ce-yang">C. Yang</a>.
+          GopherEye: multimodal vision-language model for automated grape leaf disease diagnosis. Poster, UROP Spring Symposium,
+          University of Minnesota, 2026; lightning talk, CPPG 2026 Symposium.<br /><span class="muted"
+            >BLIP-2 Q-Former + LoRA-tuned Qwen3-1.7B. 4 classes, 730 test images: 85.3% accuracy, macro F1 0.861, plus a written
+            report of the visual evidence.</span> <span class="small"><a href="#p2">[poster]</a></span>
+        </li>
+      </ol>
+
+      <h2 id="interests" class="sec s04"><span class="num">04</span>Interests</h2>
+      <p class="intro muted">Outside the lab I am usually outdoors. If any of these is yours too, I am in!</p>
+      <div class="interests">
+        <div><div class="it">Documentary photography</div><div class="id muted">Favourite photographer: Dmitry Markov. See my own work on its separate site.</div></div>
+        <div><div class="it">Trails</div><div class="id muted">Hiking, skiing, snowboarding, skating, rafting: anything outdoors, usually with a camera.</div></div>
+        <div><div class="it">Music</div><div class="id muted">System of a Down, Three Days Grace, DDT, Bi-2, Breaking Benjamin, Korol i Shut, Rammstein, Aria, Thousand Foot Krutch. Big fan of concerts: if one of them comes to town, let's go together.</div></div>
+      </div>
+      <p class="photolink"><a href="/photos">Photographs: a separate site ↗</a></p>
+
+      <h2 id="contact" class="sec s05"><span class="num">05</span>Contact</h2>
+      <p class="contact-intro muted">Research positions, internships, collaborations: eager to be involved</p>
+      <p class="contact-big">
+        <a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a><a href="tel:+19522195728">+1 (952) 219-5728</a><a
+          href="tel:+79267184618">+7 (926) 718-46-18</a
+        >
+      </p>
+      <p class="contact-links">
+        <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a><a href="https://github.com/maiiagareeva">github</a><a
+          href="/cv">cv</a
+        >
+      </p>
+    </div>
+
+    <aside>
+      <figure>
+        <button
+          type="button"
+          class="zoom"
+          aria-label="Enlarge image"
+          data-zoom-src={portraitZoom}
+          data-zoom-alt="Portrait of Maiia Gareeva"
+          data-zoom-cap="Maiia Gareeva, 2026."
+          ><Photo
+            src={portrait}
+            alt="Portrait of Maiia Gareeva"
+            class="portrait"
+            sizes="(max-width: 967px) calc(100vw - 48px), 280px"
+            eager
+          /></button
+        >
+        <figcaption>The author, 2026.</figcaption>
+      </figure>
+      <div>
+        <div class="side-h">Access</div>
+        <div class="access">
+          <a href="/cv">cv.pdf</a><a href="https://github.com/maiiagareeva">github</a><a
+            href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a
+          ><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a>
+        </div>
+      </div>
+      <div id="photos">
+        <div class="side-h">Photographs</div>
+        <div>Street and travel photography. <a href="/photos">open the photo site ↗</a></div>
+      </div>
+      <div class="logo-note">
+        <button
+          type="button"
+          class="zoom logo-btn"
+          aria-label="Enlarge the BeeInBoots logo"
+          data-zoom-kind="logo"
+          data-zoom-src={logoZoom}
+          data-zoom-srcset={`${logoZoom} 1x, ${logoZoom2x} 2x`}
+          data-zoom-alt="BeeInBoots logo, enlarged: a honey-yellow bee between two white boots on a red background"
+          data-zoom-cap="beeinboots: Майя → Пчёлка Майя self-made-logo."
+          ><Picture
+            src={logo}
+            width={40}
+            height={40}
+            densities={[1, 2]}
+            formats={['avif', 'webp']}
+            alt="BeeInBoots logo"
+            loading="eager"
+            pictureAttributes={{ style: 'display: contents' }}
+          /></button
+        >
+        <span><b>beeinboots</b>: <span lang="ru">Майя → Пчёлка Майя</span>. Boots for mountains.</span>
+      </div>
+    </aside>
+  </main>
+</ResearchLayout>
+
+<style>
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 24px 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .col {
+    flex: 999 1 600px;
+    min-width: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    margin: 8px 0 0;
+    font-size: 19px;
+    color: var(--muted);
+  }
+  .affil {
+    margin: 10px 0 0;
+  }
+  .abstract {
+    margin-top: 26px;
+    border-left: 3px solid var(--strong);
+    padding: 2px 0 2px 20px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .facts {
+    margin-top: 20px;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+  }
+  .facts tr {
+    border-top: 1px solid var(--rule);
+  }
+  .facts tr.last {
+    border-bottom: 1px solid var(--rule);
+  }
+  .k {
+    padding: 7px 16px 7px 0;
+    vertical-align: top;
+    font-weight: 600;
+  }
+  .k-first {
+    width: 120px;
+  }
+  .v {
+    padding: 7px 0;
+  }
+
+  .sec {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .s01 {
+    margin: 44px 0 12px;
+  }
+  .s02,
+  .s03 {
+    margin: 40px 0 12px;
+  }
+  .s04 {
+    margin: 40px 0 6px;
+  }
+  .s05 {
+    margin: 48px 0 10px;
+  }
+  .num {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--faint);
+    margin-right: 12px;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+  .body16 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .history {
+    line-height: 1.9;
+  }
+  .now {
+    font-weight: 600;
+  }
+  .badge {
+    background: var(--accent);
+    color: var(--badge-fg);
+    padding: 0 6px;
+  }
+
+  .papers {
+    margin: 0;
+    padding-left: 26px;
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+  .papers li {
+    margin-bottom: 14px;
+  }
+  .small {
+    font-size: 13px;
+  }
+
+  .intro {
+    margin: 0 0 18px;
+  }
+  .interests {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+  .it {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .id {
+    margin-top: 4px;
+  }
+  .photolink {
+    margin: 18px 0 0;
+  }
+
+  .contact-intro {
+    margin: 0 0 10px;
+  }
+  .contact-big {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+  }
+  .contact-links {
+    margin: 8px 0 0;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  aside {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  figure {
+    margin: 0;
+  }
+  .zoom {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  figure .zoom {
+    display: block;
+    width: 100%;
+  }
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 12.5px;
+  }
+  .side-h {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .access {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .logo-note {
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 12.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .logo-btn {
+    flex: none;
+  }
+  .logo-btn img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+  }
+</style>

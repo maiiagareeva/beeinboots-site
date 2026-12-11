@@ -1,0 +1,209 @@
+---
+// docs/design-reference/06-photos-home.dc.html; hero per SPEC §4.4, cards per §4.5.
+import { getCollection } from 'astro:content';
+import PhotoLayout from '../../layouts/PhotoLayout.astro';
+import Photo from '../../components/Photo.astro';
+import { zoomSrc } from '../../lib/images';
+import hero from '../../assets/photos/pictured-rocks-hero.webp';
+
+const heroZoom = await zoomSrc(hero);
+const series = (await getCollection('series')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<PhotoLayout
+  title="Photographs · Maiia Gareeva"
+  description="Strangers, streets and the light between them."
+  footerLinkText="maiia's research site ↗"
+>
+  <section class="hero-wrap">
+    <div class="hero">
+      <Photo src={hero} alt="Pictured Rocks National Lakeshore, 2025" class="hero-img" sizes="calc(100vw - 64px)" eager />
+      <div class="hero-title">Pictured Rocks National Lakeshore 2025</div>
+      <button
+        type="button"
+        class="hero-zoom"
+        aria-label="Enlarge photo"
+        data-zoom-src={heroZoom}
+        data-zoom-alt="Pictured Rocks National Lakeshore"
+        data-zoom-cap="Pictured Rocks National Lakeshore, 2025."></button>
+    </div>
+    <div class="hero-cap"><span>Kayaking · Pictured Rocks National Lakeshore, Michigan, 2025</span><span>1 / [N]</span></div>
+  </section>
+
+  <section class="intro">
+    <h1>Strangers, streets<br />and the light between them.</h1>
+    <p>I photograph people I meet on the street, mostly in [cities]. If you are in one of these pictures, it is yours too.</p>
+  </section>
+
+  <section id="series" class="series">
+    <div class="grid">
+      {
+        series.map((s) => (
+          <a href={`/photos/${s.id}`}>
+            <div class="cover" style={`background: ${s.data.coverBg}`}>
+              <Photo
+                src={s.data.cover}
+                alt=""
+                class="cover-img"
+                style={`object-position: ${s.data.coverPosition}`}
+                sizes="(max-width: 600px) calc(100vw - 64px), calc((100vw - 104px) / 3)"
+              />
+            </div>
+            <div class="t">{s.data.title}</div>
+            <div class="m">
+              {s.data.place} · {s.data.count} photos
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Was the "Did I photograph you?" band; replaced by the owner's photoshoot offer (2026-12-10). Same band styles. */}
+  <section id="photoshoot" class="band">
+    <div class="band-text">
+      <h2>Want a photoshoot?</h2>
+      <p>Portraits, streets, mountains. Write to me and we'll pick a time and a place.</p>
+    </div>
+    <a href="mailto:maiiagareeva@gmail.com?subject=Photoshoot" class="write">Write to me</a>
+  </section>
+</PhotoLayout>
+
+<style>
+  .hero-wrap {
+    padding: 0 32px;
+  }
+  .hero {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2/1;
+    min-height: 280px;
+    overflow: hidden;
+    background: #3b3b3b;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+  .hero-title {
+    position: absolute;
+    left: 3%;
+    top: 14%;
+    max-width: 65%;
+    font-size: clamp(36px, 6.5vw, 112px);
+    line-height: 0.95;
+    color: #111111;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    opacity: 0.5;
+  }
+  .hero-zoom {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .hero-cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    font-size: 14px;
+    color: #555555;
+  }
+
+  .intro {
+    padding: 56px 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-end;
+  }
+  h1 {
+    margin: 0;
+    flex: 2 1 520px;
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+  .intro p {
+    margin: 0;
+    flex: 1 1 280px;
+    color: #444444;
+    max-width: 360px;
+  }
+
+  .series {
+    padding: 56px 32px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  /* SPEC §4.5: 3 columns, a 1-column stack on mobile. */
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .cover {
+    aspect-ratio: 4/5;
+    overflow: hidden;
+  }
+  .cover-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .t {
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  .m {
+    color: #6f6f6f; /* design #777777, AA on #F4F4F2 */
+    font-size: 13.5px;
+  }
+
+  .band {
+    margin: 72px 32px 0;
+    background: #111111;
+    color: #ffffff;
+    padding: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .band-text {
+    flex: 2 1 420px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+  .band-text p {
+    margin: 10px 0 0;
+    color: #cfcfcf;
+    max-width: 520px;
+  }
+  /* Styled like the band's former "Find" button. */
+  .write {
+    background: #ffffff;
+    color: #111111;
+    padding: 11px 18px;
+    font-weight: 500;
+  }
+</style>

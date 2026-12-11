@@ -1,0 +1,8 @@
+---
+// Preload the Latin Geist weights used above the fold, so text does not reflow when the font swaps in (CLS).
+import geist400 from '@fontsource/geist/files/geist-latin-400-normal.woff2?url';
+import geist500 from '@fontsource/geist/files/geist-latin-500-normal.woff2?url';
+import geist600 from '@fontsource/geist/files/geist-latin-600-normal.woff2?url';
+---
+
+{[geist400, geist500, geist600].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}

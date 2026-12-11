@@ -1,0 +1,29 @@
+---
+// Photo-room footer (06/07/09). The link text differs per design file:
+// 06 (/photos) says "maiia's research site ↗", 07 and 09 say "research site ↗".
+interface Props {
+  linkText?: string;
+}
+const { linkText = 'research site ↗' } = Astro.props;
+---
+
+<footer>
+  <span>© 2026 Maiia Gareeva · all photographs are mine</span>
+  <span>By day I do research: <a href="/">{linkText}</a></span>
+</footer>
+
+<style>
+  footer {
+    padding: 40px 32px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: #555555;
+    font-size: 14px;
+  }
+  a {
+    color: #111111;
+    text-decoration: underline;
+  }
+</style>

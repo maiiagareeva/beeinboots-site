@@ -1,0 +1,158 @@
+---
+// docs/design-reference/05-cv.dc.html. "Download PDF" links to /cv.pdf (public/cv.pdf).
+import ResearchLayout from '../layouts/ResearchLayout.astro';
+import Breadcrumb from '../components/research/Breadcrumb.astro';
+---
+
+<ResearchLayout
+  variant="cv"
+  title="CV · Maiia Gareeva"
+  description="Junior in Data Science and Statistical Science (B.S. in both, May 2028)."
+>
+  <Breadcrumb narrow><a href="/">home</a> &gt; cv &nbsp;·&nbsp; [last revised 9 Dec 2026]</Breadcrumb>
+  <main>
+    <div class="top">
+      <div>
+        <h1>Maiia Gareeva</h1>
+        <p class="contact">
+          Minneapolis, MN · <a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="tel:+19522195728">+1 (952) 219-5728</a> · <a href="tel:+79267184618">+7 (926) 718-46-18</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a> · <a href="https://github.com/maiiagareeva">github</a>
+        </p>
+      </div>
+      <a href="/cv.pdf" class="pdf">Download PDF ↓</a>
+    </div>
+
+    <h2 class="first">EDUCATION</h2>
+    <div class="grid">
+      <div class="d">2024 — May 2028</div>
+      <div>
+        <b>University of Minnesota Twin Cities</b><br />B.S. Data Science · B.S. Statistical Science · GPA 3.87/4.0<br /><span
+          class="d">Global Excellence Scholarship; Jawaid and Helen Elahi Scholarship</span
+        >
+      </div>
+    </div>
+
+    <h2>RESEARCH EXPERIENCE</h2>
+    <div class="grid">
+      <div class="d">Oct 2026 — now</div>
+      <div>
+        <b>Undergraduate researcher</b>, Kowalewski Lab, Minnesota Robotics Institute<br />Grew the lab's mechanical
+        thrombectomy simulator from 1 to 25 patient anatomies with Python pipelines that turn CT angiograms (TopBrain 2025,
+        TopCoW 2024) into vessel trees with centerlines, radii and catheter routes. Designed a JSON ground-truth format for RL
+        training of catheter navigation. <a href="/research/thrombectomy">project →</a>
+      </div>
+      <div class="d">Sep 2025 — May 2026</div>
+      <div>
+        <b>Data science and research analyst</b>, Agricultural Robotics Lab<br />Co-built GopherEye, a vision-language model
+        (BLIP-2 Q-Former + LoRA-tuned Qwen3-1.7B) that diagnoses grape leaf disease and explains the evidence: 85.3% accuracy,
+        macro F1 0.861 on 730 test images. Curated the multimodal Hugging Face datasets. <a href="/research/gophereye">project →</a>
+      </div>
+    </div>
+
+    <h2>PUBLICATIONS AND TALKS</h2>
+    <div class="grid">
+      <div class="d">2027</div>
+      <div>
+        E. Foley, A. Reischer, <b>M. Gareeva</b>, D. F. Keefe, T. M. Kowalewski. Predicting robotic catheter navigation success
+        in silico for automated mechanical thrombectomy. <i>DMD 2027</i>. Submitted.
+      </div>
+      <div class="d">May 2026</div>
+      <div>Lightning talk and poster, CPPG 2026 Symposium: plant leaf disease detection.</div>
+      <div class="d">Spring 2026</div>
+      <div>Poster (first author), UROP Spring Symposium: GopherEye.</div>
+    </div>
+
+    <h2>PROJECTS AND AWARDS</h2>
+    <div class="grid">
+      <div class="d">Apr 2026</div>
+      <div>
+        <b>O1 Summit AI agents hackathon</b>, healthcare track: 3rd of 50+ teams. Vision-language model for real-time medical
+        video analysis.
+      </div>
+      <div class="d">Jun — Aug 2026</div>
+      <div>
+        <b>WeatherRAG</b>: data-validation pipeline for LLM answers with a reference-free groundedness checker (consistency 1.0
+        → 3.7 of 5).
+      </div>
+      <div class="d">Fall 2025</div>
+      <div><b>AI-LEAF Undergraduate Scholars Program</b> (AAU), selected participant.</div>
+    </div>
+
+    <h2>TEACHING</h2>
+    <div class="grid">
+      <div class="d">Aug 2026 — now</div>
+      <div>
+        <b>Peer tutor</b>, Tutoring and Academic Success Center: probability, regression, hypothesis testing and Python for 25+
+        students.
+      </div>
+    </div>
+
+    <h2>SKILLS AND LANGUAGES</h2>
+    <div class="grid tight">
+      <div class="d">Programming</div>
+      <div>Python (pandas, NumPy), SQL (PostgreSQL), R, Java, C++</div>
+      <div class="d">ML</div>
+      <div>PyTorch, Hugging Face, fine-tuning, LoRA, BLIP-2, AWS Bedrock</div>
+      <div class="d">Tools</div>
+      <div>Git, Jupyter, Figma, Google Earth Engine, ArcGIS Pro</div>
+      <div class="d">Languages</div>
+      <div>Russian (native), English (fluent), German (beginner)</div>
+    </div>
+  </main>
+</ResearchLayout>
+
+<style>
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 24px 64px;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .contact {
+    margin: 8px 0 0;
+    color: var(--muted);
+  }
+  .pdf {
+    background: var(--strong);
+    color: var(--bg);
+    padding: 10px 18px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  h2 {
+    margin: 36px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  h2.first {
+    margin-top: 44px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px 24px;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+    padding-top: 14px;
+  }
+  .grid.tight {
+    gap: 8px 24px;
+  }
+  .d {
+    color: var(--muted);
+  }
+</style>

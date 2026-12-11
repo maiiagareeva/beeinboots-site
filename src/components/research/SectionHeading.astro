@@ -1,0 +1,29 @@
+---
+// Numbered section heading of the project pages (03, 04): 22px/600, number 15px/500 in --faint.
+// The first heading has a 44px top margin, the rest 40px.
+interface Props {
+  num: string;
+  first?: boolean;
+}
+const { num, first = false } = Astro.props;
+---
+
+<h2 class:list={{ first }}><span class="num">{num}</span><slot /></h2>
+
+<style>
+  h2 {
+    margin: 40px 0 10px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  h2.first {
+    margin-top: 44px;
+  }
+  .num {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--faint);
+    margin-right: 12px;
+  }
+</style>

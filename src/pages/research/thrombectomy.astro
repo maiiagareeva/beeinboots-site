@@ -1,0 +1,101 @@
+---
+// docs/design-reference/03-project-thrombectomy.dc.html
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import SectionHeading from '../../components/research/SectionHeading.astro';
+import Stats from '../../components/research/Stats.astro';
+import SideBlock from '../../components/research/SideBlock.astro';
+import ct from '../../assets/research/topbrain-ct-slices.png';
+import Photo from '../../components/Photo.astro';
+import { zoomSrc } from '../../lib/images';
+
+const zoom = await zoomSrc(ct);
+---
+
+<ProjectLayout
+  title="Robot-assisted thrombectomy · Maiia Gareeva"
+  description="Robot-assisted mechanical thrombectomy: vessel data for catheter navigation."
+  crumb="thrombectomy"
+>
+  <h1>Robot-assisted mechanical thrombectomy: vessel data for catheter navigation</h1>
+  <p class="meta">Undergraduate researcher · Kowalewski Lab, Minnesota Robotics Institute · Oct 2026 — present</p>
+
+  <div class="tldr">
+    <b>TL;DR.</b> In a thrombectomy, a surgeon steers a catheter through the brain's arteries to pull out a stroke-causing
+    clot. Our lab is building a robot to help, and trains it in a simulator. I wrote the Python pipelines that grew that
+    simulator from 1 to 25 patient anatomies.
+  </div>
+
+  <figure>
+    <button
+      type="button"
+      class="zoom"
+      aria-label="Enlarge image"
+      data-zoom-src={zoom}
+      data-zoom-alt="Three axial CT angiography slices with labeled vessel cross-sections"
+      data-zoom-cap="Three axial slices (S 1461–1475) of a TopBrain 2025 CT angiogram, with labeled vessel cross-sections."
+      ><Photo
+        src={ct}
+        alt="Three axial CT angiography slices with labeled vessel cross-sections circled in green"
+        class="ct"
+        sizes="(max-width: 975px) calc(100vw - 48px), min(872px, calc(100vw - 356px))"
+        eager
+      /></button
+    >
+    <figcaption>Three axial slices (S 1461–1475) of a TopBrain 2025 CT angiogram, with labeled vessel cross-sections.</figcaption>
+  </figure>
+
+  <SectionHeading num="01" first>Problem</SectionHeading>
+  <p class="p16">
+    Every patient's arteries are shaped differently, so a navigation policy has to be trained and tested on many anatomies.
+    The simulator started with one.
+  </p>
+
+  <SectionHeading num="02">What I built</SectionHeading>
+  <ul class="list">
+    <li>
+      Python pipelines that turn CT angiograms (TopBrain 2025) into vessel trees with artery centerlines, radii, and catheter
+      routes from the internal carotid to the middle cerebral artery.
+    </li>
+    <li>The same pipeline extended to TopCoW 2024, for more variety in patient anatomy.</li>
+    <li>
+      A general JSON ground-truth format that exports simulator state for reinforcement-learning training of autonomous
+      catheter navigation.
+    </li>
+  </ul>
+
+  <SectionHeading num="03">Results</SectionHeading>
+  <Stats
+    items={[
+      { value: '1 → 25', label: 'patient anatomies in the simulator' },
+      { value: '2', label: 'public datasets: TopBrain 2025, TopCoW 2024' },
+      { value: 'DMD 2027', label: 'co-authored paper, submitted' },
+    ]}
+  />
+
+  <SectionHeading num="04">What's next</SectionHeading>
+  <p class="p16">Going beyond segmentation: reading CT to describe vessels and blood flow.</p>
+
+  <p class="next"><a href="/research">← all research</a><a href="/research/gophereye">next: GopherEye →</a></p>
+
+  <Fragment slot="aside">
+    <SideBlock title="On this page" first>
+      <div class="stack muted"><span>01 Problem</span><span>02 What I built</span><span>03 Results</span><span>04 What's next</span></div>
+    </SideBlock>
+    <SideBlock title="Links">
+      <div class="stack">
+        <a href="#p"
+          >Foley et al., "Predicting Robotic Catheter Navigation Success In Silico for Automated Mechanical Thrombectomy"
+          (submitted, DMD 2027)</a
+        ><a href="#p">lab page</a><a href="#p">code [if public]</a>
+      </div>
+    </SideBlock>
+    <SideBlock title="Role"><div>Undergraduate researcher: data pipelines, ground truth</div></SideBlock>
+    <SideBlock title="Tools"><div>Python, [libraries], [imaging tools]</div></SideBlock>
+  </Fragment>
+</ProjectLayout>
+
+<style>
+  .ct {
+    background: #000000;
+  }
+</style>

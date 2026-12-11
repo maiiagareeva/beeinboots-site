@@ -1,0 +1,23 @@
+---
+// Breadcrumb line under the header (02–05 design files). Width follows the page: 1180px, or 860px on the CV.
+interface Props {
+  narrow?: boolean;
+}
+const { narrow = false } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class:list={['crumb', { narrow }]}><slot /></nav>
+
+<style>
+  .crumb {
+    display: block;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 24px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .crumb.narrow {
+    max-width: 860px;
+  }
+</style>

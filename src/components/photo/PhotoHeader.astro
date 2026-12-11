@@ -1,0 +1,54 @@
+---
+// Photo-room header: 06/07/09 design files, SPEC §3.3. "Did I photograph you?" was replaced by "Photoshoot"
+// at the owner's request (2026-12-10); it jumps to the photoshoot band on /photos.
+import { Picture } from 'astro:assets';
+import logo from '../../assets/brand/logo-300.jpg';
+---
+
+<header>
+  <a href="/photos" class="brand"
+    ><Picture
+      src={logo}
+      width={30}
+      height={30}
+      densities={[1, 2]}
+      formats={['avif', 'webp']}
+      alt="BeeInBoots logo"
+      loading="eager"
+      pictureAttributes={{ style: 'display: contents' }}
+    /><span class="name">Maiia Gareeva</span><span class="sub">photographs</span></a
+  >
+  <nav aria-label="Main"><a href="/photos#series">Series</a><a href="/photos#photoshoot">Photoshoot</a><a href="/about">About</a></nav>
+</header>
+
+<style>
+  header {
+    padding: 22px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  .name {
+    font-weight: 500;
+  }
+  .sub {
+    color: #6f6f6f; /* design #777777, AA on #F4F4F2 */
+  }
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+</style>

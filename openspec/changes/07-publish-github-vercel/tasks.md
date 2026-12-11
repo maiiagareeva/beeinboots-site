@@ -1,8 +1,8 @@
 ## 1. Before
-- [ ] 1.1 Confirm with the owner the checklist in docs/DEPLOY.md §4 (placeholders, PI approval, phone numbers, CV version)
+- [x] 1.1 Confirm with the owner the checklist in docs/DEPLOY.md §4 (placeholders, PI approval, phone numbers, CV version)
 
 ## 2. GitHub (after the owner says "push")
-- [ ] 2.1 Check .gitignore and that no secrets are tracked
+- [x] 2.1 Check .gitignore and that no secrets are tracked
 - [ ] 2.2 gh repo create maiiagareeva/beeinboots-site --public --source=. --remote=origin --push
 
 ## 3. Vercel (after the owner says "deploy")

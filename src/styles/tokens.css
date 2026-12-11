@@ -1,0 +1,47 @@
+/* Design tokens: docs/SPEC.md §2.2 (research room) and §2.4 (photo room). */
+
+/* Research room, light (default). <html data-theme="light"> or no attribute. */
+:root,
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #444444;
+  --faint: #767676; /* design #777777; nearest AA shade on #fff (owner, 06-qa-pass) */
+  --rule: #e2e2e2;
+  --strong: #111111;
+  --hdr-bg: #111111;
+  --hdr-fg: #ffffff;
+  --hdr-muted: #9a9a9a;
+  --link: #1a4fbf;
+  --link-line: transparent;
+  --accent: var(--strong);
+  --badge-fg: var(--bg);
+}
+
+/* Research room, dark. <html data-theme="dark"> */
+:root[data-theme='dark'] {
+  --bg: #121212;
+  --fg: #ececea;
+  --muted: #b8b8b4;
+  --faint: #8c8c88;
+  --rule: #2c2c2c;
+  --strong: #ececea;
+  --hdr-bg: #000000;
+  --hdr-fg: #ececea;
+  --hdr-muted: #757571; /* design #6E6E6A; nearest AA shade on #000 (owner, 06-qa-pass) */
+  --link: #8ab4f8;
+  --link-line: transparent;
+  --accent: var(--strong);
+  --badge-fg: var(--bg);
+}
+
+/* Photo room (no theme toggle). */
+:root {
+  --photo-bg: #f4f4f2;
+  --photo-fg: #111111;
+  --photo-secondary: #555555;
+  --photo-faint: #6f6f6f; /* design #777777; nearest AA shade on #F4F4F2 (owner, 06-qa-pass) */
+  --photo-rule: #cfcfcf;
+  --photo-placeholder-dark: #4e4e4e;
+  --photo-placeholder-light: #a9a9a9;
+}

@@ -1,0 +1,30 @@
+---
+// SPEC §1: plain 404 in the research layout: header, "Page not found", link home. No design file;
+// sizes reuse 02-research-index (main padding, 40px title).
+import ResearchLayout from '../layouts/ResearchLayout.astro';
+---
+
+<ResearchLayout title="Page not found · Maiia Gareeva" description="Page not found.">
+  <main>
+    <h1>Page not found</h1>
+    <p><a href="/">home</a></p>
+  </main>
+</ResearchLayout>
+
+<style>
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  p {
+    margin: 10px 0 0;
+  }
+</style>

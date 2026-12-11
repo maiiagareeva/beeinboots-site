@@ -1,0 +1,89 @@
+---
+// docs/design-reference/04-project-gophereye.dc.html
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import SectionHeading from '../../components/research/SectionHeading.astro';
+import Stats from '../../components/research/Stats.astro';
+import SideBlock from '../../components/research/SideBlock.astro';
+import poster from '../../assets/research/gophereye-poster.png';
+import Photo from '../../components/Photo.astro';
+import { zoomSrc } from '../../lib/images';
+
+const zoom = await zoomSrc(poster);
+---
+
+<ProjectLayout
+  title="GopherEye · Maiia Gareeva"
+  description="GopherEye: a vision-language model that diagnoses grape leaf disease."
+  crumb="gophereye"
+>
+  <h1>GopherEye: a vision-language model that diagnoses grape leaf disease</h1>
+  <p class="meta">M. Gareeva, C. Shen, N. Padilla, C. Yang · Agricultural Robotics Lab, University of Minnesota · Sep 2025 — May 2026</p>
+
+  <div class="tldr">
+    <b>TL;DR.</b> Grapevine diseases are still diagnosed by experts looking at leaves. GopherEye takes a photo of a leaf and
+    returns the disease, the visible symptoms, and a short paragraph of evidence, so a grower can see why the model decided
+    what it did.
+  </div>
+
+  <figure>
+    <button
+      type="button"
+      class="zoom"
+      aria-label="Enlarge image"
+      data-zoom-src={zoom}
+      data-zoom-alt="GopherEye research poster"
+      data-zoom-cap="GopherEye poster, UROP Spring Symposium 2026."
+      ><Photo
+        src={poster}
+        alt="GopherEye research poster"
+        class="poster"
+        sizes="(max-width: 975px) calc(100vw - 48px), min(872px, calc(100vw - 356px))"
+        eager
+      /></button
+    >
+    <figcaption>The poster, UROP Spring Symposium 2026. <a href="#poster">Open full size (PDF)</a></figcaption>
+  </figure>
+
+  <SectionHeading num="01" first>Approach</SectionHeading>
+  <ul class="list">
+    <li>BLIP-2 image encoder and Q-Former, connected through a custom projector to Qwen3-1.7B fine-tuned with LoRA.</li>
+    <li>Two-stage training: vision-language representation learning, then generative fine-tuning on grape leaf data.</li>
+    <li>Data: Niphad Grape Leaf Disease dataset plus our own greenhouse images, 5,840 / 730 / 730 train / val / test.</li>
+  </ul>
+
+  <SectionHeading num="02">Results</SectionHeading>
+  <Stats
+    items={[
+      { value: '85.3%', label: 'accuracy, 730 test images' },
+      { value: '0.861', label: 'macro F1, 4 classes' },
+      { value: '0.49', label: 'ROUGE-1 of the written report' },
+    ]}
+  />
+  <p class="p16 err">The main error: some Downy Mildew leaves are classified as Healthy.</p>
+
+  <SectionHeading num="03">What I would do next</SectionHeading>
+  <p class="p16">Fully integrate our model into the GopherEye application as an autonomous chatbot, so information is easy to get through a simple conversation right in the field.</p>
+
+  <p class="next"><a href="/research">← all research</a><a href="/research/thrombectomy">next: thrombectomy →</a></p>
+
+  <Fragment slot="aside">
+    <SideBlock title="On this page" first>
+      <div class="stack muted"><span>01 Approach</span><span>02 Results</span><span>03 What I would do next</span></div>
+    </SideBlock>
+    <SideBlock title="Links">
+      <div class="stack"><a href="#poster">poster (PDF)</a><a href="https://cppg.umn.edu/bench-field-plant-genome-innovation">CPPG 2026 lightning talk</a></div>
+    </SideBlock>
+    <SideBlock title="Role"><div>First author on the poster. Co-built the model pipeline; curated the datasets; ran the evaluation.</div></SideBlock>
+    <SideBlock title="Tools"><div>PyTorch, LAVIS, Hugging Face, LoRA</div></SideBlock>
+    <SideBlock title="Support"><div>NSF I-Corps; Minnesota Supercomputing Institute</div></SideBlock>
+  </Fragment>
+</ProjectLayout>
+
+<style>
+  .poster {
+    border: 1px solid var(--rule);
+  }
+  .p16.err {
+    margin-top: 14px;
+  }
+</style>

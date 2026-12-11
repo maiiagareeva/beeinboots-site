@@ -1,0 +1,47 @@
+---
+// Photo-room layout: SPEC §2.4, §3.3. No theme toggle; light grey room. Markup from 06/07/09 design files.
+import '../styles/base.css';
+import FontPreload from '../components/FontPreload.astro';
+import SeoHead from '../components/SeoHead.astro';
+import PhotoHeader from '../components/photo/PhotoHeader.astro';
+import PhotoFooter from '../components/photo/PhotoFooter.astro';
+import Lightbox from '../components/Lightbox.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  footerLinkText?: string;
+}
+const { title, description, footerLinkText } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SeoHead title={title} description={description} />
+    <link rel="manifest" href="/site.webmanifest" />
+    <FontPreload />
+  </head>
+  <body data-room="photo">
+    <div class="page">
+      <PhotoHeader />
+      <main><slot /></main>
+      <PhotoFooter linkText={footerLinkText} />
+    </div>
+    <Lightbox backdrop={0.9} />
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    background: #f4f4f2;
+  }
+  .page {
+    background: #f4f4f2;
+    color: #111111;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+</style>

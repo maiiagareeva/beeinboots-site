@@ -1,0 +1,107 @@
+---
+// Project page frame shared by 03-project-thrombectomy and 04-project-gophereye:
+// breadcrumb, then article (flex 999 1 620px) and aside (flex 1 1 260px, 14px) with a 48px gap.
+// Element styles below are copied from the inline styles of those two design files.
+import ResearchLayout from './ResearchLayout.astro';
+import Breadcrumb from '../components/research/Breadcrumb.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  crumb: string;
+}
+const { title, description, crumb } = Astro.props;
+---
+
+<ResearchLayout title={title} description={description}>
+  <Breadcrumb><a href="/">home</a> &gt; <a href="/research">research</a> &gt; {crumb}</Breadcrumb>
+  <main>
+    <article><slot /></article>
+    <aside><slot name="aside" /></aside>
+  </main>
+</ResearchLayout>
+
+<style>
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 24px 64px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: flex-start;
+  }
+  article {
+    flex: 999 1 620px;
+    min-width: 0;
+  }
+  aside {
+    flex: 1 1 260px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font-size: 14px;
+  }
+  article :global(h1) {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  article :global(.meta) {
+    margin: 12px 0 0;
+    color: var(--muted);
+  }
+  article :global(.tldr) {
+    margin-top: 26px;
+    border-left: 3px solid var(--strong);
+    padding: 2px 0 2px 20px;
+    font-size: 16px;
+  }
+  article :global(figure) {
+    margin: 32px 0 0;
+  }
+  article :global(.zoom) {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  article :global(.zoom img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  article :global(figcaption) {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  article :global(.p16) {
+    margin: 0;
+    font-size: 16px;
+  }
+  article :global(.list) {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 16px;
+  }
+  article :global(.next) {
+    margin: 44px 0 0;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  aside :global(.stack) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  aside :global(.stack.muted) {
+    color: var(--muted);
+  }
+</style>

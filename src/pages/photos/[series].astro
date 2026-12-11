@@ -1,0 +1,186 @@
+---
+// docs/design-reference/07-photos-series.dc.html, generated for every entry in src/content/series (SPEC §4.5).
+// Photo sequence: 'full' = full width; consecutive 'half' = two columns; 'center' = centred at 70%.
+// A photo without a file is a grey [photo] placeholder and is not clickable.
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import PhotoLayout from '../../layouts/PhotoLayout.astro';
+import Photo from '../../components/Photo.astro';
+import { zoomSrc } from '../../lib/images';
+
+export const getStaticPaths = (async () => {
+  const all = (await getCollection('series')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { series: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: CollectionEntry<'series'>;
+  next: CollectionEntry<'series'>;
+}
+const { entry, next } = Astro.props;
+const s = entry.data;
+
+type P = (typeof s.photos)[number] & { n: string; zoom?: string };
+const photos: P[] = await Promise.all(
+  s.photos.map(async (p, i) => ({ ...p, n: String(i + 1).padStart(2, '0'), zoom: p.src ? await zoomSrc(p.src) : undefined })),
+);
+// Group consecutive halves into rows of two.
+const rows: P[][] = [];
+for (const p of photos) {
+  const last = rows.at(-1);
+  if (p.layout === 'half' && last && last[0].layout === 'half' && last.length < 2) last.push(p);
+  else rows.push([p]);
+}
+const caption = (p: P) => `${p.n} · ${p.place}${p.date ? `, ${p.date}` : ''}`;
+const sizesFor = (layout: P['layout']) =>
+  layout === 'half' ? '(max-width: 1164px) calc((100vw - 84px) / 2), 508px' : layout === 'center' ? '(max-width: 1164px) calc((100vw - 64px) * 0.7), 724px' : '(max-width: 1164px) calc(100vw - 64px), 1036px';
+---
+
+<PhotoLayout title={`${s.title} · Maiia Gareeva`} description={`${s.title}: photographs by Maiia Gareeva.`}>
+  <section class="head">
+    <div class="crumb"><a href="/photos#series">Series</a> / {s.short}</div>
+    <h1>{s.title}</h1>
+    <p>{entry.body?.trim()}</p>
+  </section>
+
+  <section class="seq">
+    {
+      rows.map((row) => (
+        <div class:list={{ pair: row[0].layout === 'half' }}>
+          {row.map((p) => (
+            <figure class:list={[p.layout]}>
+              {p.src ? (
+                <button
+                  type="button"
+                  class="zoom"
+                  aria-label="Enlarge photo"
+                  data-zoom-src={p.zoom}
+                  data-zoom-alt={`${s.short}, photo ${p.n}`}
+                  data-zoom-cap={`${s.short} · ${p.n}`}
+                >
+                  <Photo src={p.src} alt={p.alt} class="img" sizes={sizesFor(p.layout)} eager={p.n === '01'} />
+                </button>
+              ) : (
+                <div class="ph" style={`background: ${p.bg ?? '#6F6F6F'}`}>
+                  [photo]
+                </div>
+              )}
+              <div class="cap">{caption(p)}</div>
+            </figure>
+          ))}
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="next">
+    <a href={`/photos/${next.id}`}
+      ><Photo src={next.data.cover} alt="" class="next-img" sizes="160px" widths={[160, 320, 480]} /><span
+        ><span class="next-l">Next series</span><span class="next-t">{next.data.title} →</span></span
+      ></a
+    >
+  </section>
+</PhotoLayout>
+
+<style>
+  .head,
+  .seq,
+  .next {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .head {
+    padding: 32px 32px 0;
+  }
+  .crumb {
+    font-size: 14px;
+    color: #6f6f6f; /* design #777777, AA on #F4F4F2 */
+  }
+  h1 {
+    margin: 10px 0 0;
+    font-size: 72px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+  .head p {
+    margin: 14px 0 0;
+    color: #444444;
+    max-width: 520px;
+  }
+
+  .seq {
+    padding: 40px 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  figure {
+    margin: 0;
+  }
+  figure.center {
+    margin: 0 auto;
+    width: 70%;
+  }
+  .zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ph {
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    box-sizing: border-box;
+    color: #ffffff;
+    font-size: 13px;
+  }
+  .center .ph,
+  .full .ph {
+    aspect-ratio: 3/2;
+  }
+  .cap {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: #555555;
+  }
+
+  .next {
+    padding: 72px 32px 0;
+  }
+  .next a {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    border-top: 1px solid #cfcfcf;
+    padding-top: 24px;
+  }
+  .next-img {
+    width: 160px;
+    height: 200px;
+    object-fit: cover;
+  }
+  .next-l {
+    display: block;
+    color: #6f6f6f; /* design #777777, AA on #F4F4F2 */
+    font-size: 14px;
+  }
+  .next-t {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+  }
+</style>

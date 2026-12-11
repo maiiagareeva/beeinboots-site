@@ -1,0 +1,24 @@
+---
+// Sidebar block of the project pages (03, 04): bold title, then content. All but the first have a top rule.
+interface Props {
+  title: string;
+  first?: boolean;
+}
+const { title, first = false } = Astro.props;
+---
+
+<div class:list={['block', { ruled: !first }]}>
+  <div class="t">{title}</div>
+  <slot />
+</div>
+
+<style>
+  .ruled {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+  .t {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+</style>

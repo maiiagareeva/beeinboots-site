@@ -1,0 +1,139 @@
+---
+// Lightbox (SPEC §4.3), from the <sc-if value="{{lbOpen}}"> and {{logoOpen}} blocks of 01-home.dc.html.
+// One instance per page (in the layout). Triggers are <button>s with:
+//   data-zoom-src, data-zoom-alt, data-zoom-cap  (and optionally data-zoom-srcset, data-zoom-kind="logo").
+// Native <dialog>: Esc closes; click anywhere closes; focus returns to the trigger; page scroll is locked.
+// The large image is only requested when the lightbox opens: the <img> is created by the script on first
+// open, so the markup never holds an <img> without src (invalid HTML, 06-qa-pass).
+interface Props {
+  /** Backdrop opacity: .88 in the research room, .9 in the photo room. */
+  backdrop?: number;
+}
+const { backdrop = 0.88 } = Astro.props;
+---
+
+<dialog class="lb" data-lightbox aria-label="Enlarged image" style={`--lb-backdrop: rgba(0,0,0,${backdrop})`}>
+  <div class="overlay">
+    <button type="button" class="close" aria-label="Close the enlarged image"></button>
+    <figure>
+      <figcaption><span data-lb-cap></span><br /><span class="hint">Click anywhere to close.</span></figcaption>
+    </figure>
+  </div>
+</dialog>
+
+<style>
+  .lb {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .lb::backdrop {
+    background: transparent;
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--lb-backdrop);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .lb[data-kind='logo'] .overlay {
+    z-index: 50;
+    background: rgba(0, 0, 0, 0.82);
+  }
+  .close {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+  figure {
+    position: relative;
+    margin: 0;
+    text-align: center;
+    pointer-events: none;
+  }
+  /* :global because the <img> is created by the script (no scoped attribute). */
+  .lb figure :global(img) {
+    display: block;
+    max-width: 92vw;
+    max-height: 84vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .lb[data-kind='logo'] figure {
+    color: #ffffff;
+  }
+  .lb[data-kind='logo'] figure :global(img) {
+    max-width: none;
+    max-height: none;
+    width: min(80vmin, 640px);
+    height: auto;
+    object-fit: initial;
+    margin: 0;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #d0d0d0;
+  }
+  .hint {
+    color: #9a9a9a;
+  }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (dlg) {
+    const img = document.createElement('img');
+    img.alt = '';
+    dlg.querySelector('figure')!.prepend(img);
+    const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+    const closeBtn = dlg.querySelector<HTMLButtonElement>('.close')!;
+    let trigger: HTMLElement | null = null;
+
+    document.addEventListener('click', (e) => {
+      const t = (e.target as Element | null)?.closest<HTMLElement>('[data-zoom-src]');
+      if (!t || dlg.open) return;
+      e.preventDefault();
+      trigger = t;
+      const d = t.dataset;
+      dlg.dataset.kind = d.zoomKind ?? 'photo';
+      closeBtn.setAttribute('aria-label', d.zoomKind === 'logo' ? 'Close the enlarged logo' : 'Close the enlarged image');
+      img.removeAttribute('src');
+      if (d.zoomSrcset) img.srcset = d.zoomSrcset;
+      else img.removeAttribute('srcset');
+      img.src = d.zoomSrc!;
+      img.alt = d.zoomAlt ?? '';
+      cap.textContent = d.zoomCap ?? '';
+      document.documentElement.style.overflow = 'hidden';
+      dlg.showModal();
+      closeBtn.focus();
+    });
+
+    // Click anywhere (overlay, image or caption) closes.
+    dlg.addEventListener('click', () => dlg.close());
+    // Esc fires 'cancel' then 'close' natively; both paths end in 'close'.
+    dlg.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      trigger?.focus();
+      trigger = null;
+    });
+  }
+</script>

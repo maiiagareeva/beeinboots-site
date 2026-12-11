@@ -1,0 +1,126 @@
+---
+// docs/design-reference/09-about.dc.html. Owner's wording kept verbatim, including the subtitle spelling (OPEN_ITEMS).
+import PhotoLayout from '../layouts/PhotoLayout.astro';
+import Photo from '../components/Photo.astro';
+import { zoomSrc } from '../lib/images';
+import portrait from '../assets/portraits/portrait-horizontal-about.jpg';
+
+const zoom = await zoomSrc(portrait);
+---
+
+<PhotoLayout title="About · Maiia Gareeva" description="Hi, I'm Maiia.">
+  <section class="about">
+    <button
+      type="button"
+      class="zoom"
+      aria-label="Enlarge photo"
+      data-zoom-src={zoom}
+      data-zoom-alt="Maiia Gareeva"
+      data-zoom-cap="Maiia Gareeva, 2026."
+      ><Photo
+        src={portrait}
+        alt="Maiia Gareeva smiling in front of a stone university building"
+        class="portrait"
+        sizes="(max-width: 1052px) calc(100vw - 64px), 754px"
+        eager
+      /></button
+    >
+    <div class="text">
+      <h1>Hi, I'm Maiia.</h1>
+      <p class="sub"><i>back in days, Maya is regularly asscoiated with bee in my mother toung.</i></p>
+      <div class="body">
+        <p>
+          I'm a data science and statistics student, and right now I'm deep in academia: by day I build data for a robot that
+          treats strokes. Being a scientist is what I love most, and I still think it's super cool. I'm diligent, and I'm at my
+          best under pressure: a tight deadline gives me the push to finish anything, and honestly, I love the rush. To rest, I
+          go camping. Mountains over the sea, always.
+        </p>
+        <p>
+          Going hiking, snowboarding, skiing, skating or rafting? Invite me. I'll bring my guitar, a Scandinavian folk tale for
+          the fire, and my camera. Soundtrack on the way: Russian rock and metal, loud.
+        </p>
+        <p>
+          Have an idea for a photoshoot? <a href="mailto:maiiagareeva@gmail.com?subject=Photoshoot" class="u">Tell me</a>, and
+          let's make it happen.
+        </p>
+        <p class="gear">Shot on a Sony α7 III with a Tamron 28–75mm. [Frame routine.]</p>
+      </div>
+      <div class="links">
+        <a href="mailto:maiiagareeva@gmail.com" class="u">maiiagareeva@gmail.com</a><a
+          href="https://www.instagram.com/pmaygar"
+          class="u">[@pmaygar]</a
+        >
+      </div>
+    </div>
+  </section>
+</PhotoLayout>
+
+<style>
+  .about {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 40px 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+  .zoom {
+    flex: 3 1 560px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .text {
+    flex: 2 1 380px;
+    min-width: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+  }
+  .sub {
+    margin: 10px 0 0;
+    font-size: 20px;
+    color: #555555;
+    height: 44px;
+  }
+  .body {
+    margin-top: 24px;
+    font-size: 18px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .body p {
+    margin: 0;
+  }
+  .body .gear {
+    color: #555555;
+    font-size: 15px;
+  }
+  .links {
+    margin-top: 28px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+  .u {
+    text-decoration: underline;
+  }
+</style>

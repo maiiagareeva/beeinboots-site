@@ -1,0 +1,49 @@
+---
+// Research footer, SPEC §3.2. Three versions in the design files:
+// home (01): email only; pages (02–04): email · github · linkedin; cv (05): 860px, its own text.
+interface Props {
+  variant: 'home' | 'page' | 'cv';
+}
+const { variant } = Astro.props;
+---
+
+<footer id={variant === 'home' ? undefined : 'contact'}>
+  <div class:list={['inner', { narrow: variant === 'cv' }]}>
+    {
+      variant === 'cv' ? (
+        <>
+          <span>© 2026 M. Gareeva</span>
+          <span>the PDF is generated from this page, so both stay in sync</span>
+        </>
+      ) : (
+        <>
+          <span>© 2026 M. Gareeva · Minneapolis, MN</span>
+          {variant === 'home' ? (
+            <span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a></span>
+          ) : (
+            <span><a href="mailto:maiiagareeva@gmail.com">maiiagareeva@gmail.com</a> · <a href="https://github.com/maiiagareeva">github</a> · <a href="https://www.linkedin.com/in/maiia-gareeva">linkedin</a></span>
+          )}
+        </>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--rule);
+  }
+  .inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .inner.narrow {
+    max-width: 860px;
+  }
+</style>

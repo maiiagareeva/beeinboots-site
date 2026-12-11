@@ -1,0 +1,81 @@
+---
+// docs/design-reference/02-research-index.dc.html
+import ResearchLayout from '../../layouts/ResearchLayout.astro';
+import Breadcrumb from '../../components/research/Breadcrumb.astro';
+---
+
+<ResearchLayout
+  title="Research · Maiia Gareeva"
+  description="Two projects so far: machine learning on images, first of leaves, now of brain arteries."
+>
+  <Breadcrumb><a href="/">home</a> &gt; research</Breadcrumb>
+  <main>
+    <h1>Research</h1>
+    <p class="intro">Two projects so far: machine learning on images, first of leaves, now of brain arteries.</p>
+    <a href="/research/thrombectomy" class="row"
+      ><span><span class="t">Robot-assisted mechanical thrombectomy</span><span class="m">Kowalewski Lab · Oct 2026 — now</span></span
+      ><span>Simulator grown from 1 to 25 patient anatomies. Paper submitted to DMD 2027.</span><span class="read">read →</span></a
+    >
+    <a href="/research/gophereye" class="row"
+      ><span
+        ><span class="t">GopherEye: diagnosing grape leaf disease with a vision-language model</span><span class="m"
+          >Agricultural Robotics Lab · Sep 2025 — May 2026</span
+        ></span
+      ><span>85.3% accuracy, macro F1 0.861. First-author poster, UROP 2026.</span><span class="read">read →</span></a
+    >
+    <div class="end"></div>
+    <p class="smaller">
+      Smaller work: WeatherRAG, a groundedness checker for LLM answers (2026), and 3rd place at the O1 Summit healthcare
+      hackathon (2026). <a href="/cv">Full CV →</a>
+    </p>
+  </main>
+</ResearchLayout>
+
+<style>
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 24px 64px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .intro {
+    margin: 10px 0 32px;
+    color: var(--muted);
+    max-width: 640px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 120px;
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+    text-decoration: none;
+    align-items: baseline;
+  }
+  .t {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .m {
+    color: var(--muted);
+  }
+  .read {
+    text-align: right;
+    text-decoration: underline;
+  }
+  .end {
+    border-top: 1px solid var(--rule);
+  }
+  .smaller {
+    margin: 28px 0 0;
+    color: var(--muted);
+  }
+</style>
