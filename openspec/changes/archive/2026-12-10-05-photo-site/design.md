@@ -98,6 +98,9 @@ The caption row under the /photos hero was the placeholder `[Title] · [City], [
 - **Paragraph 3** (the card / "Did I photograph you?" text, open since D6) now reads: "Have an idea for a photoshoot? Tell me, and let's make it happen." "Tell me" is an underlined mailto with the subject "Photoshoot", like the band's "Write to me".
 - Paragraph 2, the subtitle (with the owner's spelling) and the gear line are unchanged.
 
+### D11. About subtitle (owner change)
+The /about subtitle is now "In my mother tongue, the name Maya is often associated with a bee." It replaces the earlier sentence that was kept with its original spelling.
+
 ## Risks / Trade-offs
 
 - **[Docs out of date]** docs/SPEC.md §4.6, CONTENT.md and OPEN_ITEMS.md still describe the finder. They are left untouched until the owner asks.

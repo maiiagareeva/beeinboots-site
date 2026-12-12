@@ -63,6 +63,9 @@ Section 03 on /research/gophereye was the placeholder "[One or two honest senten
 ### D10. CPPG talk link (owner change, 2026-12-11)
 In the Links block on /research/gophereye, "CPPG 2026 lightning talk" (a `#talk` stub in the design) now goes to https://cppg.umn.edu/bench-field-plant-genome-innovation. The CPPG mentions on / and /cv are plain text in the design and stay so. "poster (PDF)" is still a `#poster` stub.
 
+### D11. Thrombectomy TL;DR credit (owner change)
+The TL;DR on /research/thrombectomy now says "I adapted the lab's Python pipeline and used it to grow the simulator's set from 1 to 25 patient anatomies." It replaces "I wrote the Python pipelines that grew that simulator from 1 to 25 patient anatomies."
+
 ## Risks / Trade-offs
 
 - **[Mobile fidelity vs usability]** At 390 px the research index's 3-column row grid (`3fr 2fr 120px`) gets very narrow columns, the result figures wrap ("DMD / 2027"), and the header toggle overflows (see change 02). All of this matches the design's mobile screenshots, so it is kept. → It is the owner's call whether to adapt these for phones.

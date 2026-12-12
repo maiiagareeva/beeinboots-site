@@ -21,3 +21,6 @@
 
 ## 6. Owner change (2026-12-11): CPPG talk link
 - [x] 6.1 Link "CPPG 2026 lightning talk" on /research/gophereye to https://cppg.umn.edu/bench-field-plant-genome-innovation
+
+## 7. Owner change: thrombectomy TL;DR
+- [x] 7.1 Credit the lab's pipeline in the /research/thrombectomy TL;DR (owner's wording)

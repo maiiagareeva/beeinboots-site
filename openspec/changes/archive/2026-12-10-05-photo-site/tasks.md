@@ -29,3 +29,6 @@
 ## 8. Owner change (2026-12-11): About text
 - [x] 8.1 Rewrite the first /about paragraph about the owner as a person, from the owner's notes
 - [x] 8.2 Replace the "If I photograph you… Did I photograph you?" paragraph with the photoshoot invitation ("Tell me" = mailto, subject "Photoshoot")
+
+## 9. Owner change: About subtitle
+- [x] 9.1 Replace the /about subtitle with the owner's corrected sentence
