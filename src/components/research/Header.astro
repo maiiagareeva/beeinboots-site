@@ -69,4 +69,44 @@ const { variant } = Astro.props;
     align-items: center;
     color: var(--hdr-fg);
   }
+  /* Narrow screens: the theme toggle stays top right, on the logo row; the links get the row below. */
+  @media (max-width: 640px) {
+    .inner {
+      position: relative;
+      gap: 8px;
+    }
+    nav {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 0 20px;
+    }
+    nav a {
+      padding: 4px 0;
+    }
+    nav :global(.toggle) {
+      position: absolute;
+      top: 13px;
+      right: 24px;
+    }
+  }
+  /* Phones: "/ Maiia Gareeva" goes under "beeinboots", and the links share the row evenly. */
+  @media (max-width: 480px) {
+    .brand {
+      display: grid;
+      grid-template-columns: 32px auto;
+      gap: 0 10px;
+      line-height: 1.25;
+    }
+    .brand img {
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+    .who {
+      font-size: 13px;
+    }
+    nav {
+      justify-content: space-between;
+      column-gap: 10px;
+    }
+  }
 </style>

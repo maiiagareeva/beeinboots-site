@@ -98,7 +98,7 @@ const sizesFor = (layout: P['layout']) =>
   }
   h1 {
     margin: 10px 0 0;
-    font-size: 72px;
+    font-size: clamp(42px, 14vw, 72px); /* 72px from 515px up */
     line-height: 1;
     font-weight: 400;
     letter-spacing: -0.04em;
@@ -182,5 +182,21 @@ const sizesFor = (layout: P['layout']) =>
   .next-t {
     font-size: 36px;
     letter-spacing: -0.03em;
+  }
+  @media (max-width: 600px) {
+    .next a {
+      gap: 18px;
+    }
+    .next-img {
+      width: 112px;
+      height: 140px;
+      flex: none;
+    }
+    .next-t {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(22px, 6vw, 36px);
+      line-height: 1.15;
+    }
   }
 </style>

@@ -305,6 +305,9 @@ const logoZoom2x = await zoomSrc(logo2000, 2000);
     flex-wrap: wrap;
     gap: 4px 28px;
   }
+  .contact-big a {
+    white-space: nowrap;
+  }
   .contact-links {
     margin: 8px 0 0;
     display: flex;
@@ -367,5 +370,15 @@ const logoZoom2x = await zoomSrc(logo2000, 2000);
     width: 40px;
     height: 40px;
     object-fit: cover;
+  }
+  @media (max-width: 640px) {
+    .interests {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .k-first {
+      width: 84px;
+    }
   }
 </style>

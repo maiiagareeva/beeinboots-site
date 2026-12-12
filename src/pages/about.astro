@@ -87,7 +87,7 @@ const zoom = await zoomSrc(portrait);
   }
   h1 {
     margin: 0;
-    font-size: 56px;
+    font-size: clamp(44px, 14.4vw, 56px); /* 56px from 389px up */
     line-height: 1;
     font-weight: 400;
     letter-spacing: -0.04em;
@@ -96,7 +96,7 @@ const zoom = await zoomSrc(portrait);
     margin: 10px 0 0;
     font-size: 20px;
     color: #555555;
-    height: 44px;
+    min-height: 44px; /* grows with the text; a fixed height let a third line overlap the paragraph */
   }
   .body {
     margin-top: 24px;
@@ -123,4 +123,5 @@ const zoom = await zoomSrc(portrait);
   .u {
     text-decoration: underline;
   }
+
 </style>

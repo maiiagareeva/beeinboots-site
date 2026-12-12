@@ -35,4 +35,13 @@ const { items } = Astro.props;
     color: var(--muted);
     font-size: 13.5px;
   }
+  @media (max-width: 480px) {
+    .stats {
+      gap: 12px;
+    }
+    .v {
+      font-size: clamp(16px, 5.1vw, 30px);
+      white-space: nowrap;
+    }
+  }
 </style>

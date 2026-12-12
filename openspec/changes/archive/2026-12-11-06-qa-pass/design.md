@@ -64,6 +64,15 @@ Each changed value carries a comment naming the design value.
   - `tel-non-breaking` (phone numbers), left for the owner;
   - `no-inline-style` (per-series cover colour and position from content).
 
+### D6. Responsive layout (owner change, 2026-12-12)
+The owner reported overlapping text on phones. This intentionally departs from the `-mobile.png` screenshots, which show the same faults (toggle past the edge, squeezed columns, oversized titles).
+- **Research header:** up to 640 px the theme toggle is pinned to the logo row and the links wrap below; up to 480 px "/ Maiia Gareeva" sits under "beeinboots".
+- **Stacked to one column:** /research rows (up to 700 px), home Interests (640 px), CV date and entry (600 px).
+- **Fluid type, design size as the maximum:** photo intro h1 (64), series h1 (72), About h1 (56), project h1 (38), stats (30), hero title on phones, next-series title.
+- **About subtitle:** `height: 44px` became `min-height`, so longer text pushes the paragraph down. On desktop this adds 16 px below the two-line sentence.
+- Phone numbers no longer break across lines on / and /cv.
+- **Verified:** 0 overflow or overlap on 11 routes at 11 widths in three engines. At 1024 and 1440 px, pages are visually unchanged except /about at 1440 px.
+
 ## Results
 
 - **Lighthouse (final):** Accessibility, Best Practices and SEO are 100 on every route, mobile and desktop. Performance is 99–100. CLS ≤ 0.002.

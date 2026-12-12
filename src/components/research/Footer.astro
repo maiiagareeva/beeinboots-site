@@ -46,4 +46,9 @@ const { variant } = Astro.props;
   .inner.narrow {
     max-width: 860px;
   }
+  @media (max-width: 640px) {
+    .inner {
+      gap: 6px 20px;
+    }
+  }
 </style>

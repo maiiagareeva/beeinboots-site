@@ -155,4 +155,21 @@ import Breadcrumb from '../components/research/Breadcrumb.astro';
   .d {
     color: var(--muted);
   }
+  .contact a {
+    white-space: nowrap;
+  }
+  /* Phones: each date sits above its entry instead of taking a 150px column. */
+  @media (max-width: 600px) {
+    .grid,
+    .grid.tight {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    .grid > .d:not(:first-child) {
+      margin-top: 18px;
+    }
+    .grid.tight > .d:not(:first-child) {
+      margin-top: 8px;
+    }
+  }
 </style>

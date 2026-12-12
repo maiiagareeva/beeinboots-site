@@ -104,4 +104,9 @@ const { title, description, crumb } = Astro.props;
   aside :global(.stack.muted) {
     color: var(--muted);
   }
+  @media (max-width: 480px) {
+    article :global(h1) {
+      font-size: clamp(28px, 8.4vw, 38px);
+    }
+  }
 </style>
