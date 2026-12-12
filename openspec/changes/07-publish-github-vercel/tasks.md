@@ -8,7 +8,7 @@
 ## 3. Vercel (after the owner says "deploy")
 - [x] 3.1 Set site in astro.config.mjs; commit and push
 - [x] 3.2 npx vercel link --project maiiagareeva-beeinboots, then npx vercel --prod (or import in the dashboard)
-- [ ] 3.3 Open every route on production; Lighthouse on production
+- [x] 3.3 Open every route on production; Lighthouse on production
 
 ## 4. Report
-- [ ] 4.1 Give the owner the repo URL and production URL, then stop
+- [x] 4.1 Give the owner the repo URL and production URL, then stop
