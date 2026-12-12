@@ -31,7 +31,7 @@ Every page SHALL be readable without horizontal scrolling or overlapping text fr
 
 #### Scenario: Phone
 - **WHEN** any page is opened on a 320-430 px wide screen
-- **THEN** nothing extends past the screen edge, no text overlaps other text, and the theme button sits on the logo row
+- **THEN** nothing extends past the screen edge, no text overlaps other text, and on research pages the theme button sits on the logo row
 
 #### Scenario: Multi-column content on phones
 - **WHEN** /research, /cv or the home Interests section is opened on a phone
