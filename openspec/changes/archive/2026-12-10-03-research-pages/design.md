@@ -66,6 +66,9 @@ In the Links block on /research/gophereye, "CPPG 2026 lightning talk" (a `#talk`
 ### D11. Thrombectomy TL;DR credit (owner change)
 The TL;DR on /research/thrombectomy now says "I adapted the lab's Python pipeline and used it to grow the simulator's set from 1 to 25 patient anatomies." It replaces "I wrote the Python pipelines that grew that simulator from 1 to 25 patient anatomies."
 
+### D12. CV credits the lab's pipeline (owner change)
+The Kowalewski Lab entry on /cv now says the owner adapted the lab's Python pipeline and used it to grow the simulator's set from 1 to 25 patient anatomies, matching D11 and the home abstract. cv.pdf is the owner's file and is unchanged.
+
 ## Risks / Trade-offs
 
 - **[Mobile fidelity vs usability]** At 390 px the research index's 3-column row grid (`3fr 2fr 120px`) gets very narrow columns, the result figures wrap ("DMD / 2027"), and the header toggle overflows (see change 02). All of this matches the design's mobile screenshots, so it is kept. → It is the owner's call whether to adapt these for phones.

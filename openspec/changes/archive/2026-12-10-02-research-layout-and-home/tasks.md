@@ -25,3 +25,6 @@
 
 ## 7. Owner change (2026-12-11): concerts line
 - [x] 7.1 End the Interests › Music text with the owner's concert invitation
+
+## 8. Owner change: abstract pipeline credit
+- [x] 8.1 Credit the lab's pipeline in the home abstract

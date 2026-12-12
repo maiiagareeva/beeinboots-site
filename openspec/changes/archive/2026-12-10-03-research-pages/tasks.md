@@ -24,3 +24,6 @@
 
 ## 7. Owner change: thrombectomy TL;DR
 - [x] 7.1 Credit the lab's pipeline in the /research/thrombectomy TL;DR (owner's wording)
+
+## 8. Owner change: CV pipeline credit
+- [x] 8.1 Credit the lab's pipeline in the Kowalewski Lab entry on /cv

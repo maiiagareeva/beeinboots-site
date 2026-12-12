@@ -75,6 +75,9 @@ In 03 Papers and posters, three author links that were `#a` stubs now go to the 
 ### D11. Concerts line (owner change, 2026-12-11)
 The owner asked for a line after the band list saying they love concerts and inviting people along, in the site's voice. Interests › Music now ends: "Big fan of concerts: if one of them comes to town, let's go together." Short and plain like the rest of the section; it pairs with the intro "If any of these is yours too, I am in!".
 
+### D12. Abstract credits the lab's pipeline (owner change)
+The owner said "my pipelines turn CT angiograms" is incorrect. The abstract now says: "I adapted the lab's Python pipeline, which turns CT angiograms (TopBrain 2025, TopCoW 2024) into vessel trees, and used it to grow the simulator's set from 1 to 25 patient anatomies."
+
 ## Risks / Trade-offs
 
 - **[Mobile header overflow: inherited from the design]** The `<nav>` in the design is `display:flex` with no `flex-wrap`. At 390 px, the nav plus the toggle is wider than the viewport, so the page scrolls to ≈460 px, the toggle sits off-screen and the black header stops short. The design screenshot `01-home-mobile.png` shows the same thing (rendered 454 px wide). It is kept as designed per the "do not change the design; ask" rule. → The proposed fix is to add `flex-wrap: wrap` to the nav (the toggle wraps to a second row). It awaits the owner's decision.
