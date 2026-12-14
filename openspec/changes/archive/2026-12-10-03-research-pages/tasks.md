@@ -27,3 +27,6 @@
 
 ## 8. Owner change: CV pipeline credit
 - [x] 8.1 Credit the lab's pipeline in the Kowalewski Lab entry on /cv
+
+## 9. Owner change (2026-12-14): ground-truth format in progress
+- [x] 9.1 Thrombectomy page and CV: the ground-truth format is in progress

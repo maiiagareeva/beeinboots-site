@@ -101,6 +101,9 @@ The caption row under the /photos hero was the placeholder `[Title] · [City], [
 ### D11. About subtitle (owner change)
 The /about subtitle is now "In my mother tongue, the name Maya is often associated with a bee." It replaces the earlier sentence that was kept with its original spelling.
 
+### D12. About data wording (owner change, 2026-12-14)
+Matches the corrected home tagline.
+
 ## Risks / Trade-offs
 
 - **[Docs out of date]** docs/SPEC.md §4.6, CONTENT.md and OPEN_ITEMS.md still describe the finder. They are left untouched until the owner asks.

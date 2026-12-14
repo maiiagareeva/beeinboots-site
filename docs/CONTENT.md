@@ -7,7 +7,7 @@ This file is a fact sheet for checking that copy and for building metadata. If t
 ## Identity
 - Name: **Maiia Gareeva** (handle **beeinboots**; logo = her own drawing: Майя → Пчёлка Майя, plus boots)
 - Junior, University of Minnesota Twin Cities. B.S. Data Science and B.S. Statistical Science, expected May 2028 (CV: 2024 to May 2028). GPA 3.87.
-- Home tagline: "Data science and statistics student. I build data for robot-assisted stroke treatment."
+- Home tagline: "Data science and statistics student. I work with data for robot-assisted stroke treatment."
 - Grew up in Ufa and Moscow, lived in Turkey, studies in Minneapolis. This appears on the home abstract only. Do not highlight it elsewhere.
 
 ## Contact (public, owner-approved)
@@ -20,7 +20,7 @@ This file is a fact sheet for checking that copy and for building metadata. If t
 **Kowalewski Lab, Minnesota Robotics Institute: undergraduate researcher, since Oct 2026.** Robot-assisted mechanical thrombectomy.
 - Python pipelines turn CT angiograms (TopBrain 2025, TopCoW 2024) into vessel trees: centerlines, radii, ICA→MCA routes.
 - Grew the lab's simulator from **1 to 25** patient anatomies.
-- Designed the JSON ground-truth format for RL training of catheter navigation.
+- Currently designing (not finished) a JSON ground-truth format for RL training of catheter navigation, with a schema that also connects the lab's surgical twin apps.
 - Paper: E. Foley, A. Reischer, **M. Gareeva**, D. F. Keefe, T. M. Kowalewski. "Predicting robotic catheter navigation success in silico for automated mechanical thrombectomy." *Design of Medical Devices Conference (DMD)*, 2027. **Submitted.**
 
 **GopherEye: Agricultural Robotics Lab (Prof. Ce Yang), Sep 2025 – May 2026.**

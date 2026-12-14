@@ -78,6 +78,9 @@ The owner asked for a line after the band list saying they love concerts and inv
 ### D12. Abstract credits the lab's pipeline (owner change)
 The owner said "my pipelines turn CT angiograms" is incorrect. The abstract now says: "I adapted the lab's Python pipeline, which turns CT angiograms (TopBrain 2025, TopCoW 2024) into vessel trees, and used it to grow the simulator's set from 1 to 25 patient anatomies."
 
+### D13. Data work and format wording (owner change, 2026-12-14)
+The tagline and abstract say "work with data" instead of "build data". The ground-truth format is described as being designed now, with a schema that also connects the lab's surgical twin apps; it is not finished.
+
 ## Risks / Trade-offs
 
 - **[Mobile header overflow: inherited from the design]** The `<nav>` in the design is `display:flex` with no `flex-wrap`. At 390 px, the nav plus the toggle is wider than the viewport, so the page scrolls to ≈460 px, the toggle sits off-screen and the black header stops short. The design screenshot `01-home-mobile.png` shows the same thing (rendered 454 px wide). It is kept as designed per the "do not change the design; ask" rule. → The proposed fix is to add `flex-wrap: wrap` to the nav (the toggle wraps to a second row). It awaits the owner's decision.

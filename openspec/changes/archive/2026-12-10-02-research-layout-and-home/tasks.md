@@ -28,3 +28,6 @@
 
 ## 8. Owner change: abstract pipeline credit
 - [x] 8.1 Credit the lab's pipeline in the home abstract
+
+## 9. Owner change (2026-12-14): data work and format wording
+- [x] 9.1 Home: "I work with data" in the tagline and abstract; the ground-truth format is in progress

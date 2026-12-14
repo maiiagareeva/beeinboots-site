@@ -32,3 +32,6 @@
 
 ## 9. Owner change: About subtitle
 - [x] 9.1 Replace the /about subtitle with the owner's corrected sentence
+
+## 10. Owner change (2026-12-14): About data wording
+- [x] 10.1 About: "I work with data for a robot"
